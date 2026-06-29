@@ -1,22 +1,89 @@
-
+# =========================
 # Python
+# =========================
+
 __pycache__/
 *.py[cod]
-*.pyo
+*$py.class
 
-# Virtual environment
+*.so
+.Python
+
+# =========================
+# Virtual environments
+# =========================
+
 venv/
+.venv/
 env/
+ENV/
 
+
+# =========================
 # Django
+# =========================
+
 *.log
-# Environment variables
-.env
 
-# Static/media générés
-staticfiles/
+
 media/
+staticfiles/
 
-# IDE
+
+# =========================
+# Environment variables
+# =========================
+
+.env
+.env.*
+
+# =========================
+# Django cache
+# =========================
+
+*.pot
+*.pyc
+
+
+# =========================
+# IDE / Editors
+# =========================
+
 .vscode/
 .idea/
+
+*.swp
+*.swo
+
+
+# =========================
+# OS files
+# =========================
+
+.DS_Store
+Thumbs.db
+
+
+# =========================
+# Testing
+# =========================
+
+.coverage
+htmlcov/
+.pytest_cache/
+
+
+# =========================
+# Build
+# =========================
+
+build/
+dist/
+*.egg-info/
+
+
+# =========================
+# Jupyter
+# =========================
+
+.ipynb_checkpoints/

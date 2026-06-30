@@ -1,0 +1,84 @@
+@import "../lib/generalites.scss";
+@import "../lib/mixin.scss";
+@import "../lib/variables.scss";
+
+body {
+    background: rgb(47, 47, 47);
+}
+
+.contact {
+    padding: 5vw;
+    // border: 0.1vw solid black;
+    width: 50%;
+    height: auto;
+    margin: 0 auto;
+    margin-top: 8vw;
+    border-radius: 24px;
+    -webkit-box-shadow: 8px 8px 18px -1px $box-color1;
+    box-shadow: 8px 8px 18px -1px $box-color1;
+
+    h1 {
+        font-size: 2.5vw;
+        font-family: Arial, Helvetica, sans-serif;
+        color: $box-color1;
+        text-align: center;
+        padding-bottom: 2vw;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1vw;
+
+        label {
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            background: $background-color;
+            font-size: 1vw;
+        }
+
+        #msg {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            background: $background-color;
+            font-size: 1vw;
+        }
+
+        #btn {
+            width: 35%;
+            padding: 1vw;
+            font-size: 1vw;
+            margin: 0 auto;
+            margin-top: 2vw;
+            border: none;
+            border-radius: 12px;
+            background: $box-color1;
+            -webkit-box-shadow: 4px 4px 14px -5px $box-color1;
+            box-shadow: 4px 4px 14px -5px $box-color1;
+            cursor: pointer;
+
+            &::before {
+                height: 0%;
+                width: 2px;
+            }
+
+            &:hover {
+                box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, .5),
+                    -4px -4px 6px 0 rgba(116, 125, 136, .5),
+                    inset -4px -4px 6px 0 rgba(255, 255, 255, .2),
+                    inset 4px 4px 6px 0 rgba(0, 0, 0, .4);
+            }
+        }
+
+    }
+
+}

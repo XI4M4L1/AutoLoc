@@ -1,0 +1,63 @@
+@import "../lib/generalites.scss";
+@import "../lib/mixin.scss";
+@import "../lib/variables.scss";
+
+body {
+    background: $background-color;
+}
+
+.connex {
+    padding: 5vw;
+    // border: 0.1vw solid black;
+    width: 50%;
+    height: auto;
+    margin: 0 auto;
+    margin-top: 10vw;
+    border-radius: 24px;
+    -webkit-box-shadow: 8px 8px 18px -1px $box-color1;
+    box-shadow: 8px 8px 18px -1px $box-color1;
+
+    h1 {
+        font-size: 2.5vw;
+        font-family: Arial, Helvetica, sans-serif;
+        color: $box-color1;
+        text-align: center;
+        padding-bottom: 2vw;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1vw;
+
+        label {
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            color: $text-color;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            font-size: 1vw;
+        }
+
+        p {
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            color: $text-color;
+            padding-top: 2vw;
+
+            a {
+                text-decoration: none;
+                color: $box-color1;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

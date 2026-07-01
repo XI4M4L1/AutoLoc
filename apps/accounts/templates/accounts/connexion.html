@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
     <title>Connexion</title>
 </head>
 <body>
@@ -16,6 +17,7 @@
             <input type="email" name="email" id="email" placeholder="Votre email ...">
             <label for="mdp">Mot de passe :</label>
             <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe ...">
+            <button id="btn" type="submit">Se connecter</button>
             <p>Pas encore de compte? <a href="{% url 'inscription' %}">S'inscrire</a></p>
         </form>
     </div>

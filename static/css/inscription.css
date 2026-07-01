@@ -70,4 +70,20 @@ body {
 }
 .inscription form p a:hover {
   text-decoration: underline;
-}/*# sourceMappingURL=inscription.css.map */
+}
+.inscription form button {
+    padding: 1vw;
+    border: none;
+    border-radius: 12px;
+    background: #fca311ff;
+    color: white;
+    font-size: 1vw;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.inscription form button:hover {
+    opacity: 0.85;
+}
+/*# sourceMappingURL=inscription.css.map */

@@ -8,7 +8,6 @@ body {
 
 .inscription {
     padding: 5vw;
-    // border: 0.1vw solid black;
     width: 50%;
     height: auto;
     margin: 0 auto;
@@ -43,6 +42,22 @@ body {
             border-radius: 12px;
             background: $background-color;
             font-size: 1vw;
+        }
+
+        button {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            background: $box-color1;
+            color: white;
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 0.85;
+            }
         }
 
         p {

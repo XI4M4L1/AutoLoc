@@ -1,0 +1,64 @@
+@import "../abstracts/generalites.scss";
+@import "../abstracts/mixin.scss";
+@import "../abstracts/variables.scss";
+
+body {
+    background: rgb(47, 47, 47);
+}
+
+.inscription {
+    padding: 5vw;
+    // border: 0.1vw solid black;
+    width: 50%;
+    height: auto;
+    margin: 0 auto;
+    margin-top: 4vw;
+    border-radius: 24px;
+    -webkit-box-shadow: 8px 8px 18px -1px $box-color1;
+    box-shadow: 8px 8px 18px -1px $box-color1;
+
+    h1 {
+        font-size: 2.5vw;
+        font-family: Arial, Helvetica, sans-serif;
+        color: $box-color1;
+        text-align: center;
+        padding-bottom: 2vw;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1vw;
+
+        label {
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            background: $background-color;
+            font-size: 1vw;
+        }
+
+        p {
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            padding-top: 2vw;
+
+            a {
+                text-decoration: none;
+                color: $box-color1;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

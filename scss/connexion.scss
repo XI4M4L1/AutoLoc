@@ -14,8 +14,8 @@ body {
     margin: 0 auto;
     margin-top: 10vw;
     border-radius: 24px;
-    -webkit-box-shadow: 8px 8px 18px -1px $box-color1;
-    box-shadow: 8px 8px 18px -1px $box-color1;
+    -webkit-box-shadow: 4px 4px 14px -5px $box-color1;
+    box-shadow: 4px 4px 14px -5px $box-color1;
 
     h1 {
         font-size: 2.5vw;
@@ -42,6 +42,7 @@ body {
             border: none;
             border-radius: 12px;
             font-size: 1vw;
+            // background: transparent;
         }
 
         p {

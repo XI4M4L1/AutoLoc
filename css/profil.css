@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+header {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 1vw 6vw;
+  background: white;
+  backdrop-filter: blur(0.2vw);
+  z-index: 10;
+}
+header h1 {
+  font-size: 2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+}
+header h1 span {
+  color: #fca311;
+}
+header ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  list-style-type: none;
+  padding-top: 0.7vw;
+  gap: 6vw;
+}
+header ul li a {
+  text-decoration: none;
+  color: #14213d;
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+}
+header ul li a:hover {
+  color: #fca311;
+}
+header .btn {
+  display: flex;
+  padding: 0.2vw;
+  gap: 1vw;
+}
+header .btn button {
+  width: 6vw;
+  padding: 0.5vw;
+  font-size: 0.8vw;
+  font-family: Arial, Helvetica, sans-serif;
+  border: none;
+  background: #fca311;
+  color: #14213d;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+header .btn button:hover {
+  border: 0.1vw solid #fca311;
+  background: transparent;
+}
+
+#profil {
+  background: rgb(47, 47, 47);
+  padding: 5vw;
+}
+#profil h1 {
+  color: white;
+  font-size: 3vw;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 4vw 0 2vw;
+}
+#profil h1 span {
+  color: #fca311;
+}
+#profil p {
+  color: white;
+  font-size: 1.2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 2vw;
+}
+#profil h2 {
+  color: #fca311;
+  font-size: 2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 2vw;
+}
+#profil ul {
+  list-style: inside;
+}
+#profil ul li {
+  color: white;
+  font-size: 1.2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 2vw;
+  padding-left: 4vw;
+}
+#profil .contenu4 {
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+}
+#profil .contenu4 .box4 {
+  border-radius: 24px;
+  padding: 2vw;
+  box-shadow: 3px 3px 13px -6px #fca311;
+  cursor: pointer;
+}
+#profil .contenu4 .box4 img {
+  width: 25vw;
+  height: 15vw;
+  border-radius: 12px;
+}
+#profil .contenu4 .box4 h3 {
+  font-size: 2vw;
+  color: #fca311;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 2vw 0 1vw;
+}
+#profil .contenu4 .box4 p {
+  font-size: 1vw;
+  color: #e5e5e5;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+footer .footbe {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 5vw 8vw;
+  height: 53vh;
+  background: #e5e5e5;
+}
+footer .footbe .foot1 h2 {
+  font-size: 2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+  padding-bottom: 1vw;
+}
+footer .footbe .foot1 h2 span {
+  color: #fca311;
+}
+footer .footbe .foot1 p {
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+  padding-bottom: 1vw;
+}
+footer .footbe .foot1 button {
+  padding: 1vw;
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+  border: none;
+  border-radius: 12px;
+  background: #fca311;
+  cursor: pointer;
+  box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, 0.2);
+}
+footer .footbe .foot1 button::before {
+  height: 0%;
+  width: 2px;
+}
+footer .footbe .foot1 button:hover {
+  box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, 0.5), -4px -4px 6px 0 rgba(116, 125, 136, 0.5), inset -4px -4px 6px 0 rgba(255, 255, 255, 0.2), inset 4px 4px 6px 0 rgba(0, 0, 0, 0.4);
+}
+footer .footbe .foot2 h2 {
+  font-size: 2vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+  padding-bottom: 1vw;
+}
+footer .footbe .foot2 ul {
+  list-style: none;
+}
+footer .footbe .foot2 ul li {
+  padding: 1vw 0;
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #14213d;
+}
+footer .footbe .foot2 ul li a {
+  text-decoration: none;
+  color: #14213d;
+  transition: 0.5s;
+  border-bottom: 0.1vw solid #14213d;
+}
+footer .footbe .foot2 ul li a:hover {
+  color: #fca311;
+  border-bottom: 0.1vw solid #fca311;
+}
+footer .copy {
+  background: rgb(47, 47, 47);
+  padding: 1vw;
+  text-align: center;
+  font-size: 1vw;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}/*# sourceMappingURL=profil.css.map */

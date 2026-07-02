@@ -1,0 +1,252 @@
+@import "../lib/variables.scss";
+@import "../lib/generalites.scss";
+
+header {
+    position: fixed;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1vw 6vw;
+    // background: rgba(229, 229, 229, 0.897);
+    background: white;
+    backdrop-filter: blur(0.2vw);
+    z-index: 10;
+
+    h1 {
+        font-size: 2vw;
+        font-family: Arial, Helvetica, sans-serif;
+        color: $text-color;
+
+        span {
+            color: $box-color1;
+        }
+    }
+
+    ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        list-style-type: none;
+        padding-top: 0.7vw;
+        gap: 6vw;
+
+        li {
+
+            // margin-left: 2vw;
+            a {
+                text-decoration: none;
+                color: $text-color;
+                font-size: 1vw;
+                font-family: Arial, Helvetica, sans-serif;
+
+                &:hover {
+                    color: $box-color1;
+                }
+            }
+        }
+    }
+
+    .btn {
+        display: flex;
+        padding: 0.2vw;
+        gap: 1vw;
+
+        button {
+            width: 6vw;
+            padding: 0.5vw;
+            font-size: 0.8vw;
+            font-family: Arial, Helvetica, sans-serif;
+            border: none;
+            background: $box-color1;
+            color: $text-color;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.5s;
+
+            &:hover {
+                border: 0.1vw solid $box-color1;
+                background: transparent;
+            }
+        }
+    }
+}
+
+#profil {
+    background: rgb(47, 47, 47);
+    padding: 5vw;
+
+    h1 {
+        color: white;
+        font-size: 3vw;
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 4vw 0 2vw;
+
+        span {
+            color: $box-color1;
+        }
+    }
+
+    p {
+        color: white;
+        font-size: 1.2vw;
+        font-family: Arial, Helvetica, sans-serif;
+        padding-bottom: 2vw;
+    }
+
+    h2 {
+        color: $box-color1;
+        font-size: 2vw;
+        font-family: Arial, Helvetica, sans-serif;
+        padding-bottom: 2vw;
+    }
+
+    ul {
+        list-style: inside;
+
+        li {
+            color: white;
+            font-size: 1.2vw;
+            font-family: Arial, Helvetica, sans-serif;
+            padding-bottom: 2vw;
+            padding-left: 4vw;
+        }
+    }
+
+    .contenu4 {
+        display: flex;
+        justify-content: $sb;
+        gap: 2vw;
+
+        // padding: 2vw ;
+        .box4 {
+            // border: 0.1vw solid $background-color;
+            border-radius: 24px;
+            padding: 2vw;
+            -webkit-box-shadow: 3px 3px 13px -6px $box-color1;
+            box-shadow: 3px 3px 13px -6px $box-color1;
+            cursor: pointer;
+
+            img {
+                width: 25vw;
+                height: 15vw;
+                border-radius: 12px;
+                // padding-bottom: 2vw;
+            }
+
+            h3 {
+                font-size: 2vw;
+                color: $box-color1;
+                font-family: Arial, Helvetica, sans-serif;
+                padding: 2vw 0 1vw;
+            }
+
+            p {
+                font-size: 1vw;
+                color: $background-color;
+                font-family: Arial, Helvetica, sans-serif;
+                text-align: left;
+            }
+
+        }
+    }
+}
+
+
+footer {
+    .footbe {
+        display: flex;
+        flex-direction: row;
+        justify-content: $sb;
+        padding: 5vw 8vw;
+        height: 53vh;
+        background: $background-color;
+
+        .foot1 {
+            h2 {
+                font-size: 2vw;
+                font-family: Arial, Helvetica, sans-serif;
+                color: $text-color;
+                padding-bottom: 1vw;
+
+                span {
+                    color: $box-color1;
+                }
+            }
+
+            p {
+                font-size: 1vw;
+                font-family: Arial, Helvetica, sans-serif;
+                color: $text-color;
+                padding-bottom: 1vw;
+            }
+
+            button {
+                padding: 1vw;
+                font-size: 1vw;
+                font-family: Arial, Helvetica, sans-serif;
+                color: $text-color;
+                border: none;
+                border-radius: 12px;
+                background: $box-color1;
+                cursor: pointer;
+                -webkit-box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
+                box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
+
+                &::before {
+                    height: 0%;
+                    width: 2px;
+                }
+
+                &:hover {
+                    box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, .5),
+                        -4px -4px 6px 0 rgba(116, 125, 136, .5),
+                        inset -4px -4px 6px 0 rgba(255, 255, 255, .2),
+                        inset 4px 4px 6px 0 rgba(0, 0, 0, .4);
+                }
+            }
+        }
+
+        .foot2 {
+            h2 {
+                font-size: 2vw;
+                font-family: Arial, Helvetica, sans-serif;
+                color: $text-color;
+                padding-bottom: 1vw;
+            }
+
+            ul {
+                list-style: none;
+
+                li {
+                    padding: 1vw 0;
+                    font-size: 1vw;
+                    font-family: Arial, Helvetica, sans-serif;
+                    color: $text-color;
+
+                    a {
+                        text-decoration: none;
+                        color: $text-color;
+                        transition: 0.5s;
+                        border-bottom: 0.1vw solid $text-color;
+
+                        &:hover {
+                            color: $box-color1;
+                            border-bottom: 0.1vw solid $box-color1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .copy {
+        background: rgb(47, 47, 47);
+        padding: 1vw;
+        text-align: center;
+        font-size: 1vw;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+
+    }
+}

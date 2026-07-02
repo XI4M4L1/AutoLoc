@@ -1,0 +1,52 @@
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 1vw auto;
+    width: 50%;
+    max-width: 500px;
+}
+
+.messages li {
+    padding: 0.8vw 1.2vw;
+    margin-bottom: 0.5vw;
+    border-radius: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9vw;
+    text-align: center;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.messages li.success {
+    background: #1e4620;
+    color: #4ade80;
+    border: 1px solid #4ade80;
+}
+
+.messages li.error {
+    background: #4a1f1f;
+    color: #f87171;
+    border: 1px solid #f87171;
+}
+
+.messages li.warning {
+    background: #4a3b1f;
+    color: #facc15;
+    border: 1px solid #facc15;
+}
+
+.messages li.info {
+    background: #1f2f4a;
+    color: #60a5fa;
+    border: 1px solid #60a5fa;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

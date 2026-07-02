@@ -1,5 +1,5 @@
-@import "../lib/variables.scss";
-@import "../lib/generalites.scss";
+@import "../abstracts/variables.scss";
+@import "../abstracts/generalites.scss";
 
 header {
     position: fixed;
@@ -21,7 +21,7 @@ header {
         span {
             color: $box-color1;
         }
-    }
+    }  
 
     ul {
         display: flex;

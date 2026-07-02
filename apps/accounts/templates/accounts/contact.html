@@ -1,22 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
     <title>Contacts</title>
 </head>
 <body>
     <div class="contact">
         <h1>Contacts</h1>
-        <form action="">
+        <form action="" method="post">
+            {% csrf_token %}
             <label for="email">Email :</label>
             <input type="email" name="email" id="email" placeholder="Votre email ...">
             <label for="msg">Votre message :</label>
             <textarea name="msg" id="msg" placeholder="Votre message ..."></textarea>
-            
-            <button id="btn">Envoyer</button>
+
+            <button id="btn" type="submit">Envoyer</button>
         </form>
     </div>
 </body>
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message.message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
 </html>

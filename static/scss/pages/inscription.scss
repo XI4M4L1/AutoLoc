@@ -1,18 +1,17 @@
-@import "../lib/generalites.scss";
-@import "../lib/mixin.scss";
-@import "../lib/variables.scss";
+@import "../abstracts/generalites.scss";
+@import "../abstracts/mixin.scss";
+@import "../abstracts/variables.scss";
 
 body {
-    background: $background-color;
+    background: rgb(47, 47, 47);
 }
 
-.connex {
+.inscription {
     padding: 5vw;
-    // border: 0.1vw solid black;
     width: 50%;
     height: auto;
     margin: 0 auto;
-    margin-top: 10vw;
+    margin-top: 4vw;
     border-radius: 24px;
     -webkit-box-shadow: 3px 3px 13px -6px $box-color1;
     box-shadow: 3px 3px 13px -6px $box-color1;
@@ -33,7 +32,7 @@ body {
         label {
             font-size: 1vw;
             font-family: Arial, Helvetica, sans-serif;
-            color: $text-color;
+            color: white;
             cursor: pointer;
         }
 
@@ -41,14 +40,30 @@ body {
             padding: 1vw;
             border: none;
             border-radius: 12px;
+            background: $background-color;
             font-size: 1vw;
-            // background: transparent;
+        }
+
+        button {
+            padding: 1vw;
+            border: none;
+            border-radius: 12px;
+            background: $box-color1;
+            color: white;
+            font-size: 1vw;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 0.85;
+            }
         }
 
         p {
             font-size: 1vw;
             font-family: Arial, Helvetica, sans-serif;
-            color: $text-color;
+            color: white;
             padding-top: 2vw;
 
             a {

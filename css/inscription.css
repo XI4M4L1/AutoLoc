@@ -58,6 +58,20 @@ body {
   background: #e5e5e5;
   font-size: 1vw;
 }
+.inscription form button {
+  padding: 1vw;
+  border: none;
+  border-radius: 12px;
+  background: #fca311;
+  color: white;
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.inscription form button:hover {
+  opacity: 0.85;
+}
 .inscription form p {
   font-size: 1vw;
   font-family: Arial, Helvetica, sans-serif;

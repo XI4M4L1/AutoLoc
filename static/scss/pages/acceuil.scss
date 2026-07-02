@@ -1,5 +1,5 @@
-@import "../lib/variables.scss";
-@import "../lib/generalites.scss";
+@import "../abstracts/variables.scss";
+@import "../abstracts/generalites.scss";
 
 @keyframes haut {
     0% {
@@ -38,8 +38,8 @@ header {
         flex-direction: row;
         justify-content: space-between;
         list-style-type: none;
-        padding-top: 0.7vw;
-        gap: 6vw;
+        padding-top: 1vw;
+        gap: 8vw;
 
         li {
 
@@ -57,11 +57,12 @@ header {
         }
     }
 
-    .btn{
+    .btn {
         display: flex;
         padding: 0.2vw;
         gap: 1vw;
-        button{
+
+        button {
             width: 6vw;
             padding: 0.5vw;
             font-size: 0.8vw;
@@ -72,12 +73,14 @@ header {
             border-radius: 12px;
             cursor: pointer;
             transition: 0.5s;
-            &:hover{
+
+            &:hover {
                 border: 0.1vw solid $box-color1;
                 background: transparent;
             }
         }
     }
+
 }
 
 #acceuil {
@@ -120,9 +123,9 @@ header {
             border: none;
             background: $box-color1;
             color: $text-color;
-            border-radius: 24px;
+            border-radius: 48px;
             cursor: pointer;
-            -webkit-box-shadow: 7px 2px 13px -46px rgba(0, 0, 0, 0.86);
+             -webkit-box-shadow: 7px 2px 13px -46px rgba(0, 0, 0, 0.86);
             box-shadow: 7px 2px 13px -46px rgba(0, 0, 0, 0.86);
 
             &::before {
@@ -170,8 +173,8 @@ header {
             // border: 1px solid rgba(255, 255, 255, 0.25);
             // -webkit-box-shadow: 5px 4px 10px -4px rgba(0, 0, 0, 0.86);
             // box-shadow: 5px 4px 10px -4px rgba(0, 0, 0, 0.86);
-            -webkit-box-shadow: 3px 3px 13px -6px $box-color1;
-            box-shadow: 3px 3px 13px -6px $box-color1;
+            -webkit-box-shadow: 5px 5px 15px -4px $box-color1;
+            box-shadow: 5px 5px 15px -4px $box-color1;
 
             img {
                 width: auto;
@@ -208,7 +211,7 @@ header {
                 border: none;
                 background: $box-color1;
                 color: $background-color;
-                border-radius: 24px;
+                border-radius: 48px;
                 cursor: pointer;
                 -webkit-box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
                 box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
@@ -319,7 +322,6 @@ header {
             img {
                 width: 55vw;
                 height: auto;
-                // border-radius: 12px;
             }
 
             .txt {
@@ -628,33 +630,33 @@ header {
 }
 
 footer {
-    .footbe{
+    .footbe {
         display: flex;
         flex-direction: row;
         justify-content: $sb;
         padding: 5vw 8vw;
         height: 53vh;
         background: rgb(47, 47, 47);
-    
+
         .foot1 {
             h2 {
                 font-size: 2vw;
                 font-family: Arial, Helvetica, sans-serif;
                 color: white;
                 padding-bottom: 1vw;
-    
+
                 span {
                     color: $box-color1;
                 }
             }
-    
+
             p {
                 font-size: 1vw;
                 font-family: Arial, Helvetica, sans-serif;
                 color: white;
                 padding-bottom: 1vw;
             }
-    
+
             button {
                 padding: 1vw;
                 font-size: 1vw;
@@ -666,12 +668,12 @@ footer {
                 cursor: pointer;
                 -webkit-box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
                 box-shadow: 7px 2px 13px -2px rgba(255, 255, 255, .2);
-    
+
                 &::before {
                     height: 0%;
                     width: 2px;
                 }
-    
+
                 &:hover {
                     box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, .5),
                         -4px -4px 6px 0 rgba(116, 125, 136, .5),
@@ -680,7 +682,7 @@ footer {
                 }
             }
         }
-    
+
         .foot2 {
             h2 {
                 font-size: 2vw;
@@ -688,19 +690,23 @@ footer {
                 color: white;
                 padding-bottom: 1vw;
             }
-            ul{
+
+            ul {
                 list-style: none;
-                li{
+
+                li {
                     padding: 1vw 0;
                     font-size: 1vw;
                     font-family: Arial, Helvetica, sans-serif;
                     color: white;
-                    a{
+
+                    a {
                         text-decoration: none;
                         color: white;
                         transition: 0.5s;
                         border-bottom: 0.1vw solid white;
-                        &:hover{
+
+                        &:hover {
                             color: $box-color1;
                             border-bottom: 0.1vw solid $box-color1;
                         }
@@ -709,13 +715,14 @@ footer {
             }
         }
     }
-    .copy{
+
+    .copy {
         background: $background-color;
         padding: 1vw;
         text-align: center;
         font-size: 1vw;
         color: $text-color;
         font-family: Arial, Helvetica, sans-serif;
-        
+
     }
 }

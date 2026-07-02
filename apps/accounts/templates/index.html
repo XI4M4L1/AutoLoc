@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/acceuil.css">
+    <link rel="stylesheet" href="{% static 'css/acceuil.css' %}">
     <title>Autoloc</title>
 </head>
 
@@ -15,7 +16,7 @@
             <ul>
                 <li><a href="#">Acceuil</a></li>
                 <li><a href="#">Catalogue</a></li>
-                <li><a href="contact.html">Contacts</a></li>
+                <li><a href="{% url 'contact' %}">Contacts</a></li>
                 <li><a href="#">Profil</a></li>
             </ul>
         </nav>
@@ -23,6 +24,7 @@
             <button>Se connecter</button>
             <button>S'inscrire</button>
         </div>
+        <!-- <a href="{% url 'connexion' %}"><img src="{% static 'image/user-shape.png' %}" id="sary" alt=""></a> -->
     </header>
     <section id="acceuil">
         <div class="contenu">
@@ -36,13 +38,13 @@
         <h2>Quelques voitures de notre entreprise</h2>
         <div class="contenu1">
             <div class="box1">
-                <img src="image/toyotahilux.jpg" alt="">
+                <img src="{% static 'image/toyotahilux.jpg' %}" alt="">
                 <h3>Toyota Hilux</h3>
                 <p>Une voiture fiable, polyvalente et performante</p>
                 <button id="btn2">Voir plus</button>
             </div>
             <div class="box1">
-                <img src="image/raptor.jpeg" alt="">
+                <img src="{% static 'image/raptor.jpeg' %}" alt="">
                 <h3>Ford Raptor</h3>
                 <p>Moteur puissant et design agressif.</p>
                 <button id="btn2">Voir plus</button>
@@ -72,7 +74,7 @@
             location de voitures.Depuis lors, nous avons continué à croître et à améliorer notre service.</p>
         <div class="contenu3">
             <div class="box3">
-                <img src="image/sary1.webp" alt="">
+                <img src="{% static 'image/sary1.webp' %}" alt="">
                 <div class="txt">
                     <h3>2016</h3>
                     <div class="tsipika"></div>
@@ -81,7 +83,7 @@
                 </div>
             </div>
             <div class="box31">
-                <img src="image/sary2.webp" alt="">
+                <img src="{% static 'image/sary2.webp' %}" alt="">
                 <div class="txt">
                     <h3>2018</h3>
                     <div class="tsipika"></div>
@@ -90,7 +92,7 @@
                 </div>
             </div>
             <div class="box32">
-                <img src="image/sary3.webp" alt="">
+                <img src="{% static 'image/sary3.webp' %}" alt="">
                 <div class="txt">
                     <h3>2021</h3>
                     <div class="tsipika"></div>
@@ -99,7 +101,7 @@
                 </div>
             </div>
             <div class="box33">
-                <img src="image/sary4.webp" alt="">
+                <img src="{% static 'image/sary4.webp' %}" alt="">
                 <div class="txt">
                     <h3>2023</h3>
                     <div class="tsipika"></div>
@@ -117,17 +119,17 @@
             du mois à tout moment</p>
         <div class="contenu4">
             <div class="box4">
-                <img src="image/fort.jpg" alt="">
+                <img src="{% static 'image/fort.jpg' %}" alt="">
                 <h3>Toyota Fortuner</h3>
                 <p>Une voiture puissante ,élégante et pratique</p>
             </div>
             <div class="box4">
-                <img src="image/landcruise.jpg" alt="">
+                <img src="{% static 'image/landcruise.jpg' %}" alt="">
                 <h3>Toyota Land Cruiser</h3>
                 <p>Une voiture polyvalente sur tout type de route</p>
             </div>
             <div class="box4">
-                <img src="image/mono.jpg" alt="">
+                <img src="{% static 'image/mono.jpg' %}" alt="">
                 <h3>Monospace</h3>
                 <p>Une voiture familiale, confortable et bien sécurisée pour les enfants.Très pratique pour les sorties
                     familiales</p>
@@ -141,19 +143,19 @@
             pour sortir avec des amis</p>
         <div class="contenu5">
             <div class="box5">
-                <img src="image/homme.jpeg" alt="">
+                <img src="{% static 'image/homme.jpeg' %}" alt="">
                 <p>"Service impeccable ! La réservation était simple, la voiture était propre et en excellent état.
                     L'équipe a été très accueillante et professionnelle. Je recommande vivement cette agence."</p>
                 <h3>Robert Gonzales</h3>
             </div>
             <div class="box5">
-                <img src="image/femme.jpeg" alt="">
+                <img src="{% static 'image/femme.jpeg' %}" alt="">
                 <p>"J'ai loué une voiture pour un week-end et tout s'est parfaitement déroulé. Les tarifs sont
                     transparents, sans frais cachés, et le véhicule était confortable. Je reviendrai sans hésiter."</p>
                 <h3>Melanie Walker</h3>
             </div>
             <div class="box5">
-                <img src="image/homme2.jpeg" alt="">
+                <img src="{% static 'image/homme2.jpeg' %}" alt="">
                 <p>"Une excellente expérience du début à la fin. La prise en charge a été rapide, la voiture était comme
                     neuve et le retour s'est fait en quelques minutes. Un service de qualité que je recommande à tous."
                 </p>

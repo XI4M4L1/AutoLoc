@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(47, 47, 47);
+}
+
+.contact {
+  padding: 5vw;
+  width: 50%;
+  height: auto;
+  margin: 0 auto;
+  margin-top: 8vw;
+  border-radius: 24px;
+  box-shadow: 8px 8px 18px -1px #fca311;
+}
+.contact h1 {
+  font-size: 2.5vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fca311;
+  text-align: center;
+  padding-bottom: 2vw;
+}
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+}
+.contact form label {
+  font-size: 1vw;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  cursor: pointer;
+}
+.contact form input {
+  padding: 1vw;
+  border: none;
+  border-radius: 12px;
+  background: #e5e5e5;
+  font-size: 1vw;
+}
+.contact form #msg {
+  padding: 1vw;
+  border: none;
+  border-radius: 12px;
+  background: #e5e5e5;
+  font-size: 1vw;
+}
+.contact form #btn {
+  width: 35%;
+  padding: 1vw;
+  font-size: 1vw;
+  margin: 0 auto;
+  margin-top: 2vw;
+  border: none;
+  border-radius: 12px;
+  background: #fca311;
+  box-shadow: 4px 4px 14px -5px #fca311;
+  cursor: pointer;
+}
+.contact form #btn::before {
+  height: 0%;
+  width: 2px;
+}
+.contact form #btn:hover {
+  box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, 0.5), -4px -4px 6px 0 rgba(116, 125, 136, 0.5), inset -4px -4px 6px 0 rgba(255, 255, 255, 0.2), inset 4px 4px 6px 0 rgba(0, 0, 0, 0.4);
+}/*# sourceMappingURL=contact.css.map */

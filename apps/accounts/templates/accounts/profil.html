@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/profil.css' %}">
+    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+    <title>Mon profil</title>
+</head>
+<body>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message.message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="profil-container">
+        <div class="profil-header">
+            <div class="avatar">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</div>
+            <div>
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.email }}</p>
+            </div>
+            <a href="{% url 'deconnexion' %}" class="btn-logout">Déconnexion</a>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="infos">Mes informations</button>
+            <button class="tab-btn" data-tab="securite">Sécurité</button>
+            <button class="tab-btn" data-tab="historique">Mes réservations</button>
+        </div>
+
+        <div class="tab-content active" id="infos">
+            <form action="{% url 'modifier_profil' %}" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="prenom">Prénom :</label>
+                    <input type="text" name="prenom" id="prenom" value="{{ request.user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <label for="nom">Nom :</label>
+                    <input type="text" name="nom" id="nom" value="{{ request.user.last_name }}">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email :</label>
+                    <input type="email" name="email" id="email" value="{{ request.user.email }}">
+                </div>
+                <button type="submit" class="btn-primary">Enregistrer</button>
+            </form>
+        </div>
+
+       <div class="tab-content" id="securite">
+            <form action="{% url 'changer_mot_de_passe' %}" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="ancien_mdp">Mot de passe actuel :</label>
+                    <input type="password" name="ancien_mdp" id="ancien_mdp" required>
+                </div>
+                <div class="form-group">
+                    <label for="nouveau_mdp">Nouveau mot de passe :</label>
+                    <input type="password" name="nouveau_mdp" id="nouveau_mdp" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmation_mdp">Confirmer le nouveau mot de passe :</label>
+                    <input type="password" name="confirmation_mdp" id="confirmation_mdp" required>
+                </div>
+                <button type="submit" class="btn-primary">Changer le mot de passe</button>
+            </form>
+        </div>
+
+        <div class="tab-content" id="historique">
+            {% if reservations %}
+                <div class="reservation-list">
+                    {% for r in reservations %}
+                    <div class="reservation-card">
+                        <div class="reservation-vehicule">{{ r.vehicule.marque }} {{ r.vehicule.modele }}</div>
+                        <div class="reservation-dates">{{ r.date_debut }} → {{ r.date_fin }} ({{ r.nombre_jours }} jour(s))</div>
+                        <div class="reservation-statut statut-{{ r.statut }}">{{ r.get_statut_display }}</div>
+                        <div class="reservation-montant">{{ r.montant_total }} MGA</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">Vous n'avez pas encore de réservation. <a href="{% url 'catalogue' %}">Découvrir le catalogue</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

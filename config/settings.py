@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'apps.dashboard',
-    'apps.accounts'
+    'apps.accounts',
+    'apps.catalogue'
 ]
 
 MIDDLEWARE = [
@@ -68,6 +69,8 @@ TEMPLATES = [
         },
     },
 ]
+
+LOGIN_URL = '/connexion/'
 
 WSGI_APPLICATION = 'config.wsgi.application'
 

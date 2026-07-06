@@ -15,12 +15,22 @@
         <nav>
             <ul>
                 <li><a href="#">Acceuil</a></li>
-                <li><a href="#">Catalogue</a></li>
+                <li><a href={% url 'catalogue'%}>Catalogue</a></li>
                 <li><a href="{% url 'contact' %}">Contacts</a></li>
                 <li><a href="#">Profil</a></li>
             </ul>
         </nav>
-        <a href="{% url 'connexion' %}"><img src="{% static 'image/user-shape.png' %}" id="sary" alt=""></a>
+        {% if request.user.is_authenticated %}
+            <div class="auth-buttons">
+                <a href="{% url 'profil' %}"><button class="nav-btn nav-btn-ghost">Mon profil</button></a>
+                <a href="{% url 'deconnexion' %}"><button class="nav-btn nav-btn-logout">Déconnexion</button></a>
+            </div>
+        {% else %}
+            <div class="auth-buttons">
+                <a href="{% url 'connexion' %}"><button class="nav-btn nav-btn-ghost">Se connecter</button></a>
+                <a href="{% url 'inscription' %}"><button class="nav-btn nav-btn-primary">S'inscrire</button></a>
+            </div>
+        {% endif %}
     </header>
     <section id="acceuil">
         <div class="contenu">

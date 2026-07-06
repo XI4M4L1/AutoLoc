@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,24 +9,43 @@
     <title>Contacts</title>
 </head>
 <body>
+
+    <h1 class="title">Contacts</h1>
+
     <div class="contact">
-        <h1>Contacts</h1>
         <form action="" method="post">
             {% csrf_token %}
-            <label for="email">Email :</label>
-            <input type="email" name="email" id="email" placeholder="Votre email ...">
-            <label for="msg">Votre message :</label>
-            <textarea name="msg" id="msg" placeholder="Votre message ..."></textarea>
 
-            <button id="btn" type="submit">Envoyer</button>
+            <label for="email">Email :</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Votre email ..."
+            >
+
+            <label for="msg">Votre message :</label>
+            <textarea
+                name="msg"
+                id="msg"
+                placeholder="Votre message ..."
+            ></textarea>
+
+            <button id="btn" type="submit">
+                Envoyer
+            </button>
+
         </form>
     </div>
+
 </body>
+
 {% if messages %}
-  <ul class="messages">
+<ul class="messages">
     {% for message in messages %}
-      <li class="{{ message.tags }}">{{ message.message }}</li>
+        <li class="{{ message.tags }}">{{ message.message }}</li>
     {% endfor %}
-  </ul>
+</ul>
 {% endif %}
+
 </html>

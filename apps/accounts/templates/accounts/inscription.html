@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,28 +9,52 @@
     <title>Inscription</title>
 </head>
 <body>
-    <div class="inscription">
-        <h1>Inscription</h1>
-        <form action="" method="post">
-            {% csrf_token %}
-            <label for="nom">Nom :</label>
-            <input type="text" name="nom" id="nom" placeholder="Votre nom ...">
-            <label for="prenom">Prénom :</label>
-            <input type="text" name="prenom" id="prenom" placeholder="Votre prénom ...">
-            <label for="email">Email :</label>
-            <input type="email" name="email" id="email" placeholder="Votre email ... ">
-            <label for="mdp">Mot de passe :</label>
-            <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe ...">
-            <button id="btn" type="submit">S'inscrire</button>
-            <p>Vous avez déja un compte? <a href="{% url 'connexion' %}">Se connecter</a></p>
-        </form>
+
+<div class="container">
+
+    <div class="left">
+        <img src="{% static 'image/sary1.webp' %}" alt="Inscription">
     </div>
-</body>
+
+    <div class="right">
+
+        <h1>Inscription</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="nom" id="nom" placeholder="Nom">
+
+            <input type="text" name="prenom" id="prenom" placeholder="Prénom">
+
+            <input type="email" name="email" id="email" placeholder="Adresse email">
+
+            <input type="password" name="mdp" id="mdp" placeholder="Mot de passe">
+
+            <button type="submit">
+                S'inscrire
+            </button>
+
+            <p>
+                Déjà un compte ?
+                <a href="{% url 'connexion' %}">
+                    Se connecter
+                </a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
 {% if messages %}
-  <ul class="messages">
+<ul class="messages">
     {% for message in messages %}
-      <li class="{{ message.tags }}">{{ message.message }}</li>
+        <li class="{{ message.tags }}">{{ message }}</li>
     {% endfor %}
-  </ul>
+</ul>
 {% endif %}
+
+</body>
 </html>

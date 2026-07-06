@@ -1,27 +1,51 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
-    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
     <title>Connexion</title>
 </head>
 <body>
-    <div class="connex">
-        <h1>Connexion</h1>
-        <form action="" method="post">
-            {% csrf_token %}
-            <label for="email">Email :</label>
-            <input type="email" name="email" id="email" placeholder="Votre email ...">
-            <label for="mdp">Mot de passe :</label>
-            <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe ...">
-            <button id="btn" type="submit">Se connecter</button>
-            <p>Pas encore de compte? <a href="{% url 'inscription' %}">S'inscrire</a></p>
-        </form>
+
+<div class="container">
+
+    <div class="left">
+        <img src="{% static 'image_catalogue/amarok.jpg' %}" alt="">
     </div>
-</body>
+
+    <div class="right">
+
+        <h1>Connexion</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="email"
+                name="email"
+                placeholder="Adresse email">
+
+            <input type="password"
+                name="mdp"
+                placeholder="Mot de passe">
+
+            <button type="submit">
+                Se connecter
+            </button>
+
+            <p>
+                Pas encore de compte ?
+                <a href="{% url 'inscription' %}">
+                    S'inscrire
+                </a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
 {% if messages %}
   <ul class="messages">
     {% for message in messages %}
@@ -29,4 +53,5 @@
     {% endfor %}
   </ul>
 {% endif %}
+</body>
 </html>

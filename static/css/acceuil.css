@@ -57,7 +57,58 @@ header #sary {
   width: 2.5vw;
   height: 2.5vw;
 }
+.auth-buttons {
+  display: flex;
+  gap: 0.8vw;
+  align-items: center;
+}
 
+.nav-btn {
+  padding: 0.6vw 1.4vw;
+  border-radius: 999px;
+  border: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9vw;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-btn-ghost {
+  background: transparent;
+  border: 1.5px solid #14213d;
+  color: #14213d;
+}
+
+.nav-btn-ghost:hover {
+  background: #14213d;
+  color: white;
+}
+
+.nav-btn-primary {
+  background: #fca311;
+  color: #14213d;
+}
+
+.nav-btn-primary:hover {
+  opacity: 0.85;
+}
+
+.nav-btn-logout {
+  background: transparent;
+  border: 1.5px solid #D64545;
+  color: #D64545;
+}
+
+.nav-btn-logout:hover {
+  background: #D64545;
+  color: white;
+}
 #acceuil {
   padding: 5vw;
   width: 100%;

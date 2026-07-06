@@ -1,11 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="catalogue.css">
-	<script src="catalogue.js" defer></script>
-	<title>Catalogue</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/catalogue.css' %}">
+    <script>
+      window.CATALOGUE_IMAGE_BASE = "{% static 'image_catalogue/' %}";
+      window.CONNEXION_URL = "{% url 'connexion' %}";
+      window.USER_AUTHENTICATED = {{ request.user.is_authenticated|yesno:"true,false" }};
+    </script>
+    <script src="{% static 'js/catalogue.js' %}" defer></script>
+    <title>Catalogue</title>
 </head>
 <body>
 	<div class="nav-wrap">
@@ -28,7 +34,7 @@
       </div>
       <div class="vehicle-grid" id="citadineGrid"></div>
     </section>
- 
+
     <section id="berline">
       <div class="section-head">
         <span class="eyebrow">02 — Berline</span>
@@ -37,7 +43,7 @@
       </div>
       <div class="vehicle-grid" id="berlineGrid"></div>
     </section>
- 
+
     <section id="suv">
       <div class="section-head">
         <span class="eyebrow">03 — 4x4</span>
@@ -46,7 +52,7 @@
       </div>
       <div class="vehicle-grid" id="suvGrid"></div>
     </section>
- 
+
     <section id="sportive">
       <div class="section-head">
         <span class="eyebrow">04 — Sportive</span>
@@ -55,7 +61,7 @@
       </div>
       <div class="vehicle-grid" id="sportiveGrid"></div>
     </section>
- 
+
     <section id="utilitaire">
       <div class="section-head">
         <span class="eyebrow">05 — Utilitaire</span>
@@ -65,7 +71,7 @@
       <div class="vehicle-grid" id="utilitaireGrid"></div>
     </section>
   </main>
- 
+
   <!-- Modale de détails (une seule instance, réutilisée pour tous les véhicules) -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" id="modal">
@@ -79,6 +85,24 @@
         <button class="btn btn-primary" id="modalReserve" style="width:100%">Réserver</button>
       </div>
     </div>
+  </div>
+  <div class="modal-overlay" id="reserveModalOverlay">
+    <div class="modal" id="reserveModal" style="grid-template-columns:1fr;">
+        <button class="modal-close" id="reserveModalClose">✕</button>
+        <div class="modal-content">
+            <h3 id="reserveVehicleName"></h3>
+            <form id="reserveForm">
+                {% csrf_token %}
+                <label for="date_debut">Date de début :</label>
+                <input type="date" id="date_debut" name="date_debut" required>
+                <label for="date_fin">Date de fin :</label>
+                <input type="date" id="date_fin" name="date_fin" required>
+                <p id="reserveEstimation"></p>
+                <p id="reserveError" style="color:#D64545;"></p>
+                <button type="submit" class="btn btn-primary" style="width:100%">Confirmer la réservation</button>
+             </form>
+         </div>
+     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

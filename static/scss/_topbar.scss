@@ -1,0 +1,106 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.topbar {
+  @include flex(center, space-between);
+  height: $topbar-height;
+  padding: 0 $space-8;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  @include respond(md) {
+    padding: 0 $space-4;
+  }
+}
+
+.topbar__left {
+  @include flex(center, flex-start, $space-4);
+  min-width: 0;
+}
+
+.topbar__menu-toggle {
+  display: none;
+  color: $color-text;
+  @include focus-ring;
+
+  @include respond(lg) {
+    display: block;
+  }
+}
+
+.topbar__title {
+  font-size: $fs-lg;
+  font-weight: $fw-bold;
+  letter-spacing: -0.01em;
+  @include truncate;
+}
+
+.topbar__right {
+  @include flex(center, flex-end, $space-4);
+}
+
+.topbar__search {
+  @include flex(center, flex-start, $space-2);
+  background: $color-bg;
+  border-radius: $radius-pill;
+  padding: $space-2 $space-4;
+  width: 260px;
+
+  @include respond(md) {
+    display: none;
+  }
+
+  input {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: $fs-sm;
+    width: 100%;
+    color: $color-text;
+
+    &::placeholder {
+      color: $color-text-soft;
+    }
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    color: $color-text-soft;
+    flex-shrink: 0;
+  }
+}
+
+.topbar__icon-btn {
+  position: relative;
+  @include flex(center, center);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: $color-text-muted;
+  transition: background $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background: $color-bg;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &-dot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-primary;
+    border: 2px solid $color-surface;
+  }
+}

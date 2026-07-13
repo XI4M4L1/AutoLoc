@@ -1,0 +1,62 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.chart-panel {
+  @include card;
+  padding: $space-6;
+  margin-bottom: $space-6;
+
+  &__head {
+    @include flex(center, space-between);
+    margin-bottom: $space-5;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
+  &__title {
+    font-size: $fs-md;
+    font-weight: $fw-bold;
+  }
+
+  &__legend {
+    @include flex(center, flex-start, $space-4);
+    margin-top: $space-1;
+  }
+
+  &__legend-item {
+    @include flex(center, flex-start, $space-2);
+    font-size: $fs-sm;
+    color: $color-text-muted;
+
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot-color, #{$color-primary});
+    }
+
+    &--target::before {
+      background: $color-text-soft;
+    }
+  }
+
+  &__select {
+    @include flex(center, space-between, $space-2);
+    padding: $space-2 $space-4;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    background: $color-surface;
+    color: $color-text;
+    @include focus-ring;
+
+    .icon { width: 14px; height: 14px; }
+  }
+
+  &__canvas-wrap {
+    position: relative;
+    height: 320px;
+  }
+}

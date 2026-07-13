@@ -1,0 +1,131 @@
+{% load static %}
+<section class="stat-grid">
+  {% for stat in stats %}
+  <article class="stat-card" data-variant="{{ stat.variant|default:'primary' }}">
+    <div class="stat-card__top">
+      <span class="stat-card__icon">
+        {% if stat.icon == "car" %}
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M5 17 3.5 12A2 2 0 0 1 5.4 10h13.2a2 2 0 0 1 1.9 2L19 17M6 10l1.5-4A2 2 0 0 1 9.4 5h5.2a2 2 0 0 1 1.9 1.4L18 10"/></svg>
+        {% elif stat.icon == "booking" %}
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        {% elif stat.icon == "revenue" %}
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.4 1.2-2.5 2.5-2.5s2.5.7 2.5 2c0 2-5 1.5-5 4 0 1.3 1.2 2 2.5 2s2.5-1.1 2.5-2.5"/></svg>
+        {% else %}
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9M3 12h6m-6 0 3-3m-3 3 3 3"/></svg>
+        {% endif %}
+      </span>
+      <span class="stat-card__delta {% if stat.positive %}is-positive{% else %}is-negative{% endif %}">
+        {% if stat.positive %}↑{% else %}↓{% endif %} {{ stat.delta }}
+      </span>
+    </div>
+    <p class="stat-card__label">{{ stat.label }}</p>
+    <p class="stat-card__value">{{ stat.value }}</p>
+  </article>
+  {% empty %}
+    <p class="table-panel__foot-info">Aucune statistique disponible pour le moment.</p>
+  {% endfor %}
+</section>
+
+<section class="chart-panel">
+  <div class="chart-panel__head">
+    <div>
+      <h2 class="chart-panel__title">Revenus mensuels</h2>
+      <div class="chart-panel__legend">
+        <span class="chart-panel__legend-item" style="--dot-color:#FF6B1A;">Revenus</span>
+        <span class="chart-panel__legend-item chart-panel__legend-item--target">Objectif</span>
+      </div>
+    </div>
+    <button class="chart-panel__select">
+      {{ revenue_chart.selected_year|default:"2026" }}
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="chart-panel__canvas-wrap">
+    <canvas
+      id="revenueChart"
+      data-labels='{{ revenue_chart.labels_json|default:"[]"|safe }}'
+      data-revenue='{{ revenue_chart.revenue_json|default:"[]"|safe }}'
+      data-target='{{ revenue_chart.target_json|default:"[]"|safe }}'
+    ></canvas>
+  </div>
+</section>
+
+<section class="table-panel">
+  <div class="table-panel__head">
+    <h2 class="table-panel__head-title">Dernières réservations</h2>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Véhicule</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr>
+          <td>
+            <div class="data-table__person">
+              <img class="data-table__avatar" src="{{ order.client.avatar_url|default:'https://i.pravatar.cc/72?img=5' }}" alt="">
+              <span class="data-table__name">{{ order.client.full_name }}</span>
+            </div>
+          </td>
+          <td class="data-table__muted">{{ order.car.name }}</td>
+          <td>{{ order.amount }} €</td>
+          <td>
+            {% if order.status == "confirmed" %}
+              <span class="status-badge status-badge--active">Confirmée</span>
+            {% elif order.status == "pending" %}
+              <span class="status-badge status-badge--pending">En attente</span>
+            {% elif order.status == "cancelled" %}
+              <span class="status-badge status-badge--inactive">Annulée</span>
+            {% else %}
+              <span class="status-badge status-badge--done">Terminée</span>
+            {% endif %}
+          </td>
+          <td class="data-table__muted">{{ order.created_at|date:"d/m/Y" }}</td>
+          <td>
+            <div class="row-actions">
+              <a href="{% url 'reservation_detail' order.id %}" class="row-actions__btn js-ajax-link" aria-label="Voir">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </a>
+              <a href="{% url 'reservation_edit' order.id %}" class="row-actions__btn js-ajax-link" aria-label="Modifier">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </a>
+              <button class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer" data-delete-url="{% url 'reservation_delete' order.id %}">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="data-table__muted" style="text-align:center; padding: 2rem;">
+            Aucune réservation pour le moment.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj %}
+  <div class="table-panel__foot">
+    <p class="table-panel__foot-info">
+      Affichage {{ page_obj.start_index }}-{{ page_obj.end_index }} sur {{ page_obj.paginator.count }}
+    </p>
+    <nav class="pagination" aria-label="Pagination">
+      <a class="pagination__btn js-ajax-link" href="?page={{ page_obj.previous_page_number }}" {% if not page_obj.has_previous %}aria-disabled="true" tabindex="-1"{% endif %}>‹</a>
+      {% for num in page_obj.paginator.page_range %}
+        <a class="pagination__btn js-ajax-link {% if page_obj.number == num %}is-active{% endif %}" href="?page={{ num }}">{{ num }}</a>
+      {% endfor %}
+      <a class="pagination__btn js-ajax-link" href="?page={{ page_obj.next_page_number }}" {% if not page_obj.has_next %}aria-disabled="true" tabindex="-1"{% endif %}>›</a>
+    </nav>
+  </div>
+  {% endif %}
+</section>

@@ -1,0 +1,267 @@
+// ==========================================================================
+// AutoLoc — Dashboard interactions (navigation AJAX incluse)
+// ==========================================================================
+
+let revenueChartInstance = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  initSidebarToggle();
+  initRevenueChart();
+  initDeleteButtons();
+  initAjaxNavigation();
+  initSearch();
+});
+
+/** Ouvre/ferme la sidebar sur mobile (< 992px) */
+function initSidebarToggle() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const toggle = document.getElementById('menuToggle');
+
+  if (!sidebar || !toggle) return;
+
+  const open = () => {
+    sidebar.classList.add('is-open');
+    overlay.classList.add('is-visible');
+  };
+  const close = () => {
+    sidebar.classList.remove('is-open');
+    overlay.classList.remove('is-visible');
+  };
+
+  toggle.addEventListener('click', () => {
+    sidebar.classList.contains('is-open') ? close() : open();
+  });
+  overlay.addEventListener('click', close);
+
+  // Expose close() pour la fermer après un clic de lien en mode mobile
+  window.__closeSidebar = close;
+}
+
+/**
+ * Construit (ou reconstruit) le graphique "Revenus mensuels" à partir
+ * des attributs data-* posés sur le <canvas> (voir dashboard_content.html).
+ * Appelée à chaque chargement de page ET à chaque navigation AJAX
+ * qui ramène un nouveau <canvas id="revenueChart">.
+ */
+function initRevenueChart() {
+  const canvas = document.getElementById('revenueChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  // Détruit l'ancien graphique s'il existe, sinon Chart.js râle
+  // ("Canvas is already in use") quand on revient sur le dashboard en AJAX.
+  if (revenueChartInstance) {
+    revenueChartInstance.destroy();
+    revenueChartInstance = null;
+  }
+
+  const labels = safeParse(canvas.dataset.labels, ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun']);
+  const revenue = safeParse(canvas.dataset.revenue, [8000, 12500, 19500, 18500, 26500, 23000]);
+  const target = safeParse(canvas.dataset.target, [4500, 8000, 11500, 14000, 17500, 21000]);
+
+  revenueChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Revenus',
+          data: revenue,
+          borderColor: '#FF6B1A',
+          backgroundColor: 'rgba(255, 107, 26, 0.12)',
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4,
+          pointBackgroundColor: '#FF6B1A',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+        },
+        {
+          label: 'Objectif',
+          data: target,
+          borderColor: '#ADB2BD',
+          borderDash: [6, 6],
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: '#EBEDF0' },
+          ticks: {
+            callback: (v) => `${v / 1000}K`,
+            color: '#7B8290',
+            font: { size: 12 },
+          },
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: '#7B8290', font: { size: 12 } },
+        },
+      },
+    },
+  });
+}
+
+/** Confirmation avant suppression (les boutons portent data-delete-url) */
+function initDeleteButtons() {
+  document.querySelectorAll('[data-delete-url]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = btn.dataset.deleteUrl;
+      if (confirm('Confirmer la suppression de cet élément ?')) {
+        navigateTo(url);
+        // Remplacer par un fetch DELETE + CSRF token si tu veux du vrai AJAX destructif.
+      }
+    });
+  });
+}
+
+/**
+ * Navigation AJAX : intercepte les clics sur tout lien portant
+ * la classe .js-ajax-link, va chercher le HTML du nouveau contenu
+ * en fetch, et le swap dans #contentArea sans recharger la page.
+ */
+function initAjaxNavigation() {
+  document.body.addEventListener('click', (e) => {
+    const link = e.target.closest('.js-ajax-link');
+    if (!link) return;
+    if (link.hasAttribute('aria-disabled')) { e.preventDefault(); return; }
+    if (link.target === '_blank' || e.metaKey || e.ctrlKey) return; // laisse ouvrir dans un nouvel onglet si demandé
+
+    e.preventDefault();
+    navigateTo(link.getAttribute('href'));
+  });
+
+  // Bouton précédent / suivant du navigateur
+  window.addEventListener('popstate', () => {
+    navigateTo(window.location.href, { pushState: false });
+  });
+}
+
+async function navigateTo(url, { pushState = true, replaceState = false } = {}) {
+  const contentArea = document.getElementById('contentArea');
+  if (!contentArea) { window.location.href = url; return; }
+
+  contentArea.classList.add('is-loading');
+
+  try {
+    const response = await fetch(url, {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const html = await response.text();
+    contentArea.innerHTML = html;
+
+    // Met à jour l'URL du navigateur sans recharger la page
+    if (pushState) {
+      window.history.pushState({}, '', url);
+    } else if (replaceState) {
+      window.history.replaceState({}, '', url); // ex: recherche — reflète l'URL sans spammer l'historique
+    }
+
+    // Met à jour le titre de l'onglet + le titre affiché dans la topbar
+    const title = response.headers.get('X-Page-Title');
+    if (title) {
+      document.getElementById('pageTitle').textContent = `${title} · AutoLoc`;
+      const topbarTitle = document.getElementById('topbarTitle');
+      if (topbarTitle) topbarTitle.textContent = title;
+    }
+
+    updateActiveLink(url);
+    syncSearchInput(url);
+    reinitPageScripts();
+
+    // Ferme la sidebar sur mobile après un clic de lien
+    if (window.__closeSidebar) window.__closeSidebar();
+
+    contentArea.scrollTop = 0;
+  } catch (err) {
+    console.error('Navigation AJAX échouée, rechargement classique :', err);
+    window.location.href = url; // filet de sécurité : navigation normale
+  } finally {
+    contentArea.classList.remove('is-loading');
+  }
+}
+
+/** Surligne le bon lien de la sidebar après une navigation AJAX */
+function updateActiveLink(url) {
+  const path = new URL(url, window.location.origin).pathname;
+  document.querySelectorAll('.sidebar__link, .sidebar__sublink').forEach((link) => {
+    const linkPath = new URL(link.href, window.location.origin).pathname;
+    link.classList.toggle('is-active', linkPath === path);
+  });
+}
+
+/** Garde le champ de recherche cohérent avec le ?q= de l'URL affichée */
+function syncSearchInput(url) {
+  const input = document.getElementById('topbarSearch');
+  if (!input) return;
+  const q = new URL(url, window.location.origin).searchParams.get('q') || '';
+  if (document.activeElement !== input) {
+    input.value = q; // ne touche pas au champ si l'utilisateur est justement en train d'y taper
+  }
+}
+
+/** Réinitialise tout ce qui doit l'être sur le nouveau contenu injecté */
+function reinitPageScripts() {
+  initRevenueChart();
+  initDeleteButtons();
+}
+
+/**
+ * Barre de recherche de la topbar : tape → attend 350ms de silence →
+ * relance la page courante avec ?q=... en AJAX (sans recharger).
+ * Fonctionne sur n'importe quelle page dont la vue Django gère
+ * request.GET.get('q') (ex: car_list). Sur les autres pages,
+ * le paramètre est simplement ignoré côté serveur.
+ */
+function initSearch() {
+  const input = document.getElementById('topbarSearch');
+  if (!input) return;
+
+  let debounceTimer;
+
+  input.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(input.value.trim()), 350);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      clearTimeout(debounceTimer);
+      runSearch(input.value.trim());
+    }
+  });
+}
+
+function runSearch(query) {
+  const url = new URL(window.location.href);
+  if (query) {
+    url.searchParams.set('q', query);
+  } else {
+    url.searchParams.delete('q');
+  }
+  url.searchParams.delete('page'); // repart de la page 1 à chaque nouvelle recherche
+  navigateTo(url.toString(), { pushState: false, replaceState: true });
+}
+
+function safeParse(value, fallback) {
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) && parsed.length ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}

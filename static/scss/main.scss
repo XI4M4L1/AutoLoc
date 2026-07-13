@@ -1,0 +1,14 @@
+// ==========================================================================
+// AutoLoc — Dashboard styles
+// Point d'entrée. Compiler avec : sass main.scss ../css/dashboard.css
+// ==========================================================================
+
+@use 'variables';
+@use 'mixins';
+@use 'base';
+@use 'layout';
+@use 'sidebar';
+@use 'topbar';
+@use 'stat-cards';
+@use 'chart-panel';
+@use 'data-table';

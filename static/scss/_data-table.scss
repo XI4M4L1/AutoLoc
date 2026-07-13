@@ -1,0 +1,156 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.table-panel {
+  @include card;
+  overflow: hidden;
+}
+
+.table-panel__head {
+  @include flex(center, space-between);
+  padding: $space-5 $space-6;
+  border-bottom: 1px solid $color-border;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  &-title {
+    font-size: $fs-md;
+    font-weight: $fw-bold;
+  }
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  min-width: 640px;
+
+  thead th {
+    text-align: left;
+    padding: $space-3 $space-6;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $color-text-soft;
+    background: $color-bg;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid $color-border;
+    transition: background $transition-fast;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: $color-bg;
+    }
+  }
+
+  td {
+    padding: $space-4 $space-6;
+    font-size: $fs-sm;
+    vertical-align: middle;
+  }
+
+  &__person {
+    @include flex(center, flex-start, $space-3);
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: $fw-medium;
+  }
+
+  &__muted {
+    color: $color-text-muted;
+  }
+}
+
+.status-badge {
+  &--active   { @include badge($color-success, $color-success-bg); }
+  &--pending  { @include badge($color-warning, $color-warning-bg); }
+  &--inactive { @include badge($color-danger, $color-danger-bg); }
+  &--done     { @include badge($color-info, $color-info-bg); }
+}
+
+.row-actions {
+  @include flex(center, flex-start, $space-1);
+
+  &__btn {
+    @include flex(center, center);
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    color: $color-text-muted;
+    transition: background $transition-fast, color $transition-fast;
+    @include focus-ring;
+
+    .icon { width: 16px; height: 16px; }
+
+    &:hover {
+      background: $color-bg;
+      color: $color-text;
+    }
+
+    &--danger:hover {
+      background: $color-danger-bg;
+      color: $color-danger;
+    }
+  }
+}
+
+.table-panel__foot {
+  @include flex(center, space-between);
+  padding: $space-4 $space-6;
+  border-top: 1px solid $color-border;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  &-info {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+  }
+}
+
+.pagination {
+  @include flex(center, flex-start, $space-2);
+
+  &__btn {
+    @include flex(center, center);
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+    transition: background $transition-fast, color $transition-fast;
+    @include focus-ring;
+
+    &:hover:not(:disabled) {
+      background: $color-bg;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &.is-active {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: #fff;
+    }
+  }
+}

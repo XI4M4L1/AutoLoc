@@ -1,0 +1,55 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+  margin-bottom: $space-6;
+
+  @include respond(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  @include card;
+  padding: $space-5;
+
+  &__top {
+    @include flex(center, space-between);
+    margin-bottom: $space-4;
+  }
+
+  &__icon {
+    @include icon-tile($color-primary, $color-primary-light);
+
+    // Variantes de couleur par type de stat — poser data-variant="success|info|danger" en HTML
+    .stat-card[data-variant="success"] & { @include icon-tile($color-success, $color-success-bg); }
+    .stat-card[data-variant="info"] & { @include icon-tile($color-info, $color-info-bg); }
+    .stat-card[data-variant="danger"] & { @include icon-tile($color-danger, $color-danger-bg); }
+
+    .icon { width: 22px; height: 22px; }
+  }
+
+  &__delta {
+    &.is-positive { @include badge($color-success, $color-success-bg); }
+    &.is-negative { @include badge($color-danger, $color-danger-bg); }
+  }
+
+  &__label {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-1;
+  }
+
+  &__value {
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    letter-spacing: -0.02em;
+  }
+}

@@ -1,0 +1,51 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: $sidebar-width;
+  transition: margin-left $transition-base;
+
+  @include respond(lg) {
+    margin-left: 0;
+  }
+}
+
+.main__content {
+  padding: $space-8;
+
+  @include respond(md) {
+    padding: $space-4;
+  }
+}
+
+.page-head {
+  margin-bottom: $space-6;
+
+  &__eyebrow {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-1;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    letter-spacing: -0.02em;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

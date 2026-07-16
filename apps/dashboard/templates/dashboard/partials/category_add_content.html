@@ -1,0 +1,19 @@
+<div class="page-head">
+  <p class="page-head__eyebrow">Gestion des voitures</p>
+  <h2 class="page-head__title">Ajouter une catégorie</h2>
+</div>
+
+<div class="form-panel">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-group form-group--full" style="margin-bottom:1.5rem;">
+      <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+      {{ form.name }}
+      {% if form.name.errors %}<p class="form-error">{{ form.name.errors.0 }}</p>{% endif %}
+    </div>
+    <div class="form-actions">
+      <a href="{% url 'car_categories' %}" class="btn btn--secondary js-ajax-link">Annuler</a>
+      <button type="submit" class="btn btn--primary">Enregistrer</button>
+    </div>
+  </form>
+</div>

@@ -1,17 +1,12 @@
 import json
 from django.core.paginator import Paginator
-from django.shortcuts import render
-from .models import Car, Booking, Customer
+from django.shortcuts import render, redirect, get_object_or_404
+from .forms import CarForm, CategoryForm
+from .models import Car, Category, Booking, Customer
 
 
 
 def render_page(request, page_template, context=None, title="AutoLoc"):
-    """
-    Rend soit le contenu seul (requête AJAX, envoyée par dashboard.js),
-    soit la page complète avec sidebar/topbar (chargement direct / F5).
-    Le titre est renvoyé dans un header HTTP pour que le JS mette à jour
-    le <title> et le topbar sans recharger la page.
-    """
     context = context or {}
     is_ajax = request.headers.get("x-requested-with") == "XMLHttpRequest"
 
@@ -33,11 +28,11 @@ def dashboard(request):
         "stats": [
             {"label": "Utilisateurs", "value": "12 540", "delta": "12,5%",
              "positive": True, "variant": "primary", "icon": "car"},
-            {"label": "Commandes", "value": "8 320", "delta": "8,1%",
+            {"label": "Commandes", "value": "320", "delta": "8,1%",
              "positive": True, "variant": "info", "icon": "booking"},
-            {"label": "Revenus", "value": "24 800 €", "delta": "15,3%",
+            {"label": "Revenus", "value": "24 800 000 Ar", "delta": "15,3%",
              "positive": True, "variant": "success", "icon": "revenue"},
-            {"label": "Retours", "value": "142", "delta": "3,2%",
+            {"label": "Location", "value": "0", "delta": "3,2%",
              "positive": False, "variant": "danger", "icon": "return"},
         ],
         "revenue_chart": {
@@ -107,6 +102,61 @@ def placeholder(request):
 
 
 def logout_view(request):
-    # Remplace par le vrai logout Django (django.contrib.auth.views.LogoutView)
-    # quand l'authentification sera en place.
+    # eto zany le logout 
     return render_page(request, "placeholder", {}, title="Déconnexion")
+
+def car_add(request):
+    if request.method == "POST":
+        form = CarForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("car_list")
+        
+    else:
+        form = CarForm()
+
+    return render_page(request, "car_add", {"form": form}, title="Ajouter une voiture")
+
+def category_list(request):
+    categories = Category.objects.all()
+    context = {"categories": categories}
+    return render_page(request, "category_list", context, title="Catégories")
+
+
+def category_add(request):
+    if request.method == "POST":
+        form = CategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("car_categories")
+    else:
+        form = CategoryForm()
+    return render_page(request, "category_add", {"form": form}, title="Ajouter une catégorie")
+
+
+def category_delete(request, pk):
+    if request.method == "POST":
+        Category.objects.filter(pk=pk).delete()
+    return redirect("car_categories")
+
+
+def car_edit(request, pk):
+    car = get_object_or_404(Car, pk=pk)
+    if request.method == "POST":
+        form = CarForm(request.POST, instance=car)
+        if form.is_valid():
+            form.save()
+            return redirect("car_list")
+    else:
+        form = CarForm(instance=car)
+
+    return render_page(
+        request, "car_edit", {"form": form, "car": car},
+        title="Modifier une voiture"
+    )
+
+
+def car_delete(request, pk):
+    if request.method == "POST":
+        Car.objects.filter(pk=pk).delete()
+    return redirect("car_list")

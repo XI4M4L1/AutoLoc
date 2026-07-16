@@ -21,6 +21,7 @@ class Car(models.Model):
     def __str__(self):
         return f"{self.brand} {self.name}"
 
+<<<<<<< HEAD
 class Customer(models.Model):
     # Relation 1 à 1 avec l'utilisateur
     user = models.OneToOneField(
@@ -85,3 +86,13 @@ class Booking(models.Model):
     def __str__(self):
         return f"Réservation de {self.customer} pour {self.car} du {self.start_date} pour {self.nb_days} jours"
     
+=======
+class Category(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+>>>>>>> recuperation

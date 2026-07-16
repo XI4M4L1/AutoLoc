@@ -1,6 +1,4 @@
-// ==========================================================================
-// AutoLoc — Dashboard interactions (navigation AJAX incluse)
-// ==========================================================================
+
 
 let revenueChartInstance = null;
 
@@ -38,12 +36,6 @@ function initSidebarToggle() {
   window.__closeSidebar = close;
 }
 
-/**
- * Construit (ou reconstruit) le graphique "Revenus mensuels" à partir
- * des attributs data-* posés sur le <canvas> (voir dashboard_content.html).
- * Appelée à chaque chargement de page ET à chaque navigation AJAX
- * qui ramène un nouveau <canvas id="revenueChart">.
- */
 function initRevenueChart() {
   const canvas = document.getElementById('revenueChart');
   if (!canvas || typeof Chart === 'undefined') return;
@@ -163,14 +155,14 @@ async function navigateTo(url, { pushState = true, replaceState = false } = {}) 
     const html = await response.text();
     contentArea.innerHTML = html;
 
-    // Met à jour l'URL du navigateur sans recharger la page
+    // MAJ sur l'URL du navigateur sans recharger la page
     if (pushState) {
       window.history.pushState({}, '', url);
     } else if (replaceState) {
-      window.history.replaceState({}, '', url); // ex: recherche — reflète l'URL sans spammer l'historique
+      window.history.replaceState({}, '', url); 
     }
 
-    // Met à jour le titre de l'onglet + le titre affiché dans la topbar
+    
     const title = response.headers.get('X-Page-Title');
     if (title) {
       document.getElementById('pageTitle').textContent = `${title} · AutoLoc`;
@@ -264,4 +256,40 @@ function safeParse(value, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function initDeleteForms() {
+  document.querySelectorAll('.js-delete-form').forEach((form) => {
+    if (form.dataset.bound) return; // évite les doublons après réinjection AJAX
+    form.dataset.bound = "true";
+    form.addEventListener('submit', (e) => {
+      if (!confirm('Confirmer la suppression ?')) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      const formData = new FormData(form);
+      fetch(form.action, { method: 'POST', body: formData })
+        .then(() => navigateTo(window.location.href, { pushState: false, replaceState: true }))
+        .catch(() => window.location.reload());
+    });
+  });
+}
+
+function initDeleteForms() {
+  document.querySelectorAll('.js-delete-form').forEach((form) => {
+    if (form.dataset.bound) return; // évite le double-binding après réinjection AJAX
+    form.dataset.bound = "true";
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!confirm('Confirmer la suppression de cette voiture ?')) return;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+      })
+        .then(() => navigateTo(window.location.href, { pushState: false, replaceState: true }))
+        .catch(() => window.location.reload());
+    });
+  });
 }

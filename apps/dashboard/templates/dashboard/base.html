@@ -18,10 +18,10 @@
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- ============ SIDEBAR ============ -->
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar__brand">
-        <span class="sidebar__brand-mark">AL</span>
+        <!--<span class="sidebar__brand-mark">AL</span> -->
         <span class="sidebar__brand-name">AutoLoc</span>
       </div>
       <div class="sidebar__divider"></div>
@@ -58,8 +58,8 @@
             une voiture</a>
           <a href="{% url 'car_categories' %}"
             class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_categories' %}is-active{% endif %}">Catégories</a>
-          <a href="{% url 'car_brands' %}"
-            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_brands' %}is-active{% endif %}">Marques</a>
+          <!-- <a href="{% url 'car_brands' %}"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_brands' %}is-active{% endif %}">Marques</a> -->
         </div>
 
         <div class="sidebar__group">
@@ -155,6 +155,7 @@
           <h1 class="topbar__title" id="topbarTitle">{% block page_title %}Tableau de bord{% endblock %}</h1>
         </div>
         <div class="topbar__right">
+          {% block topbar_search%}
           <div class="topbar__search">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="7" />
@@ -162,13 +163,7 @@
             </svg>
             <input type="search" id="topbarSearch" placeholder="Rechercher…" aria-label="Rechercher">
           </div>
-          <button class="topbar__icon-btn" aria-label="Notifications">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-            </svg>
-            {% if notifications_count %}<span class="topbar__icon-btn-dot"></span>{% endif %}
-          </button>
+          {% endblock %}
         </div>
       </header>
 

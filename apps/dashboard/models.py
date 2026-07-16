@@ -28,31 +28,15 @@ class Customer(models.Model):
         on_delete=models.CASCADE,
         related_name="customer_profile"
     )
-
-    phone_number = models.CharField(
-        max_length=20,
-        blank=True
-    )
-
-    address = models.TextField(
-        blank=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    phone_number = models.CharField(max_length=20, blank=True)
+    address = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
     image_url = models.URLField(blank=True, help_text="Photo de profil du client (URL externe pour l'instant)")
+
     class Meta:
         ordering = ["-created_at"]
         verbose_name = "Customer"
         verbose_name_plural = "Customers"
-
-    # @property
-    # def image(self):
-    #     """
-    #     Retourne l'image stockée dans auth_user.image.
-    #     """
-    #     return self.user.image
 
     @property
     def full_name(self):
@@ -63,7 +47,18 @@ class Customer(models.Model):
 
     def __str__(self):
         return self.full_name
-    
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
 class Booking(models.Model):
     STATUS_CHOICES = [
         ("pending", "En attente"),
@@ -79,9 +74,5 @@ class Booking(models.Model):
     price = models.DecimalField(max_digits=12, decimal_places=2, help_text="Prix total de la réservation")
     nb_days = models.PositiveIntegerField(help_text="Nombre de jours de location")
 
-    # class Meta:
-    #     ordering = ["-booking_id"]
-
     def __str__(self):
         return f"Réservation de {self.customer} pour {self.car} du {self.start_date} pour {self.nb_days} jours"
-    

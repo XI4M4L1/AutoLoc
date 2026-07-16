@@ -51,17 +51,17 @@
 
         <div class="sidebar__group">
           <p class="sidebar__group-title">Réservations</p>
-          <a href="{% url 'reservation_list' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'reservation_list' %}is-active{% endif %}">
+          <a href="{% url 'booking_list' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'booking_list' %}is-active{% endif %}">
             <span class="sidebar__link-main">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
               Toutes les réservations
             </span>
-            <span class="sidebar__link-count">{{ reservations_count|default:"0" }}</span>
+            <span class="sidebar__link-count">{{ bookings_count|default:"0" }}</span>
           </a>
-          <a href="{% url 'reservation_pending' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_pending' %}is-active{% endif %}">En attente</a>
-          <a href="{% url 'reservation_confirmed' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_confirmed' %}is-active{% endif %}">Confirmées</a>
-          <a href="{% url 'reservation_done' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_done' %}is-active{% endif %}">Terminées</a>
-          <a href="{% url 'reservation_cancelled' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_cancelled' %}is-active{% endif %}">Annulées</a>
+          <a href="{% url 'booking_pending' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'booking_pending' %}is-active{% endif %}">En attente</a>
+          <a href="{% url 'booking_confirmed' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'booking_confirmed' %}is-active{% endif %}">Confirmées</a>
+          <a href="{% url 'booking_done' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'booking_done' %}is-active{% endif %}">Terminées</a>
+          <a href="{% url 'booking_cancelled' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'booking_cancelled' %}is-active{% endif %}">Annulées</a>
         </div>
 
         <div class="sidebar__group">

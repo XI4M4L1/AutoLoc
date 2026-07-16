@@ -2,6 +2,7 @@ import json
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from .models import Car, Booking, Customer
+from django.shortcuts import redirect
 
 
 
@@ -77,7 +78,21 @@ def car_list(request):
 
 def booking_list(request):
 
+    query = request.GET.get("q", "").strip()
+
+    status = request.GET.get("status", "").strip()
+
     bookings = Booking.objects.all()
+    if status:
+        bookings = bookings.filter(status=status)
+    if query:
+        from django.db.models import Q
+        bookings = bookings.filter(
+            Q(car__name__icontains=query) |
+            Q(customer__user__username__icontains=query) |
+            Q(customer__user__first_name__icontains=query) |
+            Q(customer__user__last_name__icontains=query)
+        )
 
     paginator = Paginator(bookings, 10)  # 10 réservations par page
     page_number = request.GET.get("page", 1)
@@ -86,11 +101,25 @@ def booking_list(request):
     context = {
         "bookings": page_obj,
         "page_obj": page_obj,
+        "query": query
     }
     return render_page(request, "booking_list", context, title="Liste des réservations")
 
 def customer_list(request):
+    query = request.GET.get("q", "").strip()
+    list_type = request.GET.get("list_type", "").strip()
+
+
     customers = Customer.objects.all()
+    if list_type == "new":
+        customers = customers.order_by("-created_at")[:5]
+    if query:
+        from django.db.models import Q
+        customers = customers.filter(
+            Q(user__username__icontains=query) |
+            Q(user__first_name__icontains=query) |
+            Q(user__last_name__icontains=query)
+        )
 
     paginator = Paginator(customers, 10)  # 10 clients par page
     page_number = request.GET.get("page", 1)
@@ -98,9 +127,32 @@ def customer_list(request):
 
     context = {
         "customers": page_obj,
-        "page_obj": page_obj
+        "page_obj": page_obj,
+        "query": query
     }
     return render_page(request, "customer_list", context, title="Liste des clients")
+
+
+def deleteBooking(request):
+    deleteID = request.GET.get("delete_booking", 0)
+
+    if deleteID:
+        try:
+            booking = Booking.objects.get(id=deleteID)
+            booking.delete()
+            return redirect("booking_list")
+        except Booking.DoesNotExist:
+            return redirect("booking_list")
+def deleteCustomer(request):
+    deleteID = request.GET.get("delete_customer", 0)
+    if deleteID:
+        try:
+            customer = Customer.objects.get(id=deleteID)
+            customer.delete()
+            return redirect("customer_list")
+
+        except Customer.DoesNotExist:
+            return redirect("customer_list")
 
 def placeholder(request):
     return render_page(request, "placeholder", {}, title="Page en construction")

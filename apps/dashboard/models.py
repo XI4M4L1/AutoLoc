@@ -76,7 +76,7 @@ class Booking(models.Model):
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
     start_date = models.DateField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
-    price = models.DecimalField(max_digits=8, decimal_places=2, help_text="Prix total de la réservation")
+    price = models.DecimalField(max_digits=12, decimal_places=2, help_text="Prix total de la réservation")
     nb_days = models.PositiveIntegerField(help_text="Nombre de jours de location")
 
     # class Meta:

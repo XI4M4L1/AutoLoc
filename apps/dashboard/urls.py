@@ -13,17 +13,18 @@ urlpatterns = [
 
     # Réservations
     path('reservations/', views.booking_list, name='booking_list'),
-    path('reservations/en-attente/', views.placeholder, name='booking_pending'),
-    path('reservations/confirmees/', views.placeholder, name='booking_confirmed'),
-    path('reservations/terminees/', views.placeholder, name='booking_done'),
-    path('reservations/annulees/', views.placeholder, name='booking_cancelled'),
-    path('reservations/<int:pk>/', views.placeholder, name='booking_detail'),
-    path('reservations/<int:pk>/modifier/', views.placeholder, name='booking_edit'),
-    path('reservations/<int:pk>/supprimer/', views.placeholder, name='booking_delete'),
+    path('reservations/en-attente/', views.booking_list, name='booking_pending'),
+    path('reservations/confirmées/', views.booking_list, name='booking_confirmed'),
+    path('reservations/terminées/', views.booking_list, name='booking_done'),
+    path('reservations/annulées/', views.booking_list, name='booking_cancelled'),
+    # path('reservations/<int:pk>/', views.placeholder, name='booking_detail'),
+    # path('reservations/<int:pk>/modifier/', views.placeholder, name='booking_edit'),
+    path('reservations/supprimer/', views.deleteBooking, name='booking_delete'),
 
     # Clients
     path('customers/', views.customer_list, name='customer_list'),
-    path('customers/nouveaux/', views.placeholder, name='customer_new'),
+    path('customers/nouveaux/', views.customer_list, name='customer_new'),
+    path('customers/supprimer/', views.deleteCustomer, name='customer_delete'),
 
     # Statistiques
     path('statistiques/revenus/', views.placeholder, name='stats_revenue'),

@@ -11,14 +11,14 @@
           <th>Auteur</th>
           <th>Voiture</th>
           <th>Catégorie</th>
-          <th>Prix</th>
           <th>Date</th>
+          <th>Nombre de jours</th>
+          <th>Prix</th>
           <th>Statut</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-
         {% for booking in bookings %}
         <tr>
           <td>
@@ -31,40 +31,49 @@
           </td>
           <td class="data-table__muted">{{ booking.car.brand }}</td>
           <td class="data-table__muted">{{ booking.car.category|default:"—" }}</td>
-          <td>{{ booking.price }} Ar</td>
+
           <td>{{ booking.start_date }}</td>
+          <td>{{ booking.nb_days }}</td>
+          <td>{{ booking.price }}</td>
           <td>
             {% if booking.status == "pending" %}
-            <span class="status-badge status-badge--active">En attente</span>
+            <span class="status-badge status-badge--pending">En attente</span>
             {% elif booking.status == "confirmed" %}
-            <span class="status-badge status-badge--pending">Confirmée</span>
+            <span class="status-badge status-badge--active">Confirmée</span>
             {% elif booking.status == "done" %}
-            <span class="status-badge status-badge--pending">Terminée</span>
+            <span class="status-badge status-badge--done">Terminée</span>
             {% elif booking.status == "cancelled" %}
-            <span class="status-badge status-badge--pending">Annulée</span>
+            <span class="status-badge status-badge--inactive">Annulée</span>
             {% else %}
             <span class="status-badge status-badge--inactive">-</span>
             {% endif %}
           </td>
           <td>
             <div class="row-actions">
-              <button class="row-actions__btn" aria-label="Voir">
+              <!-- <button class="row-actions__btn" aria-label="Voir">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-              </button>
-              <button class="row-actions__btn" aria-label="Modifier">
+              </button> -->
+              <!-- <button class="row-actions__btn" aria-label="Modifier">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                 </svg>
-              </button>
-              <button class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" />
-                </svg>
-              </button>
+              </button> -->
+              <form action="{% url 'booking_delete'%}?delete_booking={{ booking.id }}" method="post"
+                onsubmit="return confirm('Supprimer cette réservation ?');" style="display:inline;">
+                {% csrf_token %}
+
+                <button type="submit" class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
+
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" />
+                  </svg>
+
+                </button>
+              </form>
             </div>
           </td>
         </tr>

@@ -16,13 +16,13 @@
         </tr>
       </thead>
       <tbody>
-        
+
         {% for customer in customers %}
         <tr>
           <td>
             <div class="data-table__person">
               {% if customer.image_url %}
-                <img class="data-table__avatar" src="{{ customer.image_url }}" alt="">
+              <img class="data-table__avatar" src="{{ customer.image_url }}" alt="">
               {% endif %}
               <span class="data-table__name">{{ customer.full_name }}</span>
             </div>
@@ -32,15 +32,25 @@
           <td>{{ customer.created_at|default:"-" }}</td>
           <td>
             <div class="row-actions">
-              <button class="row-actions__btn" aria-label="Voir">
+              <!-- <button class="row-actions__btn" aria-label="Voir">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-              <button class="row-actions__btn" aria-label="Modifier">
+              </button> -->
+              <!-- <button class="row-actions__btn" aria-label="Modifier">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              </button>
-              <button class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
-              </button>
+              </button> -->
+              <form action="{% url 'customer_delete'%}?delete_customer={{ customer.id }}" method="post"
+                onsubmit="return confirm('Supprimer ce client ?');" style="display:inline;">
+                {% csrf_token %}
+
+                <button type="submit" class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
+
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" />
+                  </svg>
+
+                </button>
+              </form>
             </div>
           </td>
         </tr>
@@ -48,9 +58,9 @@
         <tr>
           <td colspan="6" class="data-table__muted" style="text-align:center; padding: 2rem;">
             {% if query %}
-              Aucun client ne correspond à « {{ query }} ».
+            Aucun client ne correspond à « {{ query }} ».
             {% else %}
-              Aucun client enregistré pour le moment.
+            Aucun client enregistré pour le moment.
             {% endif %}
           </td>
         </tr>
@@ -66,17 +76,20 @@
     </p>
     <nav class="pagination" aria-label="Pagination">
       {% if page_obj.has_previous %}
-        <a class="pagination__btn js-ajax-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">‹</a>
+      <a class="pagination__btn js-ajax-link"
+        href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">‹</a>
       {% else %}
-        <span class="pagination__btn" aria-disabled="true">‹</span>
+      <span class="pagination__btn" aria-disabled="true">‹</span>
       {% endif %}
       {% for num in page_obj.paginator.page_range %}
-        <a class="pagination__btn js-ajax-link {% if page_obj.number == num %}is-active{% endif %}" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}">{{ num }}</a>
+      <a class="pagination__btn js-ajax-link {% if page_obj.number == num %}is-active{% endif %}"
+        href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}">{{ num }}</a>
       {% endfor %}
       {% if page_obj.has_next %}
-        <a class="pagination__btn js-ajax-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">›</a>
+      <a class="pagination__btn js-ajax-link"
+        href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">›</a>
       {% else %}
-        <span class="pagination__btn" aria-disabled="true">›</span>
+      <span class="pagination__btn" aria-disabled="true">›</span>
       {% endif %}
     </nav>
   </div>

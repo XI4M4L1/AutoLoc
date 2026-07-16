@@ -11,7 +11,6 @@
           <th>Auteur</th>
           <th>Voiture</th>
           <th>Catégorie</th>
-          <th>Prix</th>
           <th>Date</th>
           <th>Statut</th>
           <th>Actions</th>
@@ -31,7 +30,6 @@
           </td>
           <td class="data-table__muted">{{ booking.car.brand }}</td>
           <td class="data-table__muted">{{ booking.car.category|default:"—" }}</td>
-          <td>{{ booking.price }} Ar</td>
           <td>{{ booking.start_date }}</td>
           <td>
             {% if booking.status == "pending" %}

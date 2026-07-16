@@ -1,0 +1,92 @@
+
+<style>
+  .stats-table-wrap {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #ececec;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .stats-table thead th {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    font-weight: 600;
+    padding: 14px 20px;
+    background: #fafafa;
+    border-bottom: 1px solid #ececec;
+  }
+  .stats-table thead th.rank,
+  .stats-table tbody td.rank {
+    width: 48px;
+    text-align: center;
+  }
+  .stats-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f2f2f2;
+    color: #222;
+  }
+  .stats-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .stats-table tbody tr:hover {
+    background: #fbfaf9;
+  }
+  .stats-table td.rank {
+    color: #999;
+    font-weight: 600;
+  }
+  .stats-table tbody tr:nth-child(1) td.rank { color: #f97316; }
+  .stats-table td.amount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .stats-pagination {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: #666;
+  }
+  .stats-pagination a {
+    color: #f97316;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .stats-pagination a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="stats-table-wrap">
+  <table class="stats-table">
+    <thead>
+      <tr><th class="rank">#</th><th>Client</th><th>Réservations</th><th>Total dépensé</th></tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td class="rank">{{ forloop.counter0|add:page_obj.start_index }}</td>
+        <td>{{ c.full_name }}</td>
+        <td>{{ c.nb_reservations }}</td>
+        <td class="amount">{{ c.total_spent|default:0|floatformat:0 }} Ar</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" style="text-align:center; color:#999; padding:30px;">Aucun client avec réservation.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="stats-pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">&laquo; Préc.</a>{% endif %}
+    
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suiv. &raquo;</a>{% endif %}
+  </div>
+</div>

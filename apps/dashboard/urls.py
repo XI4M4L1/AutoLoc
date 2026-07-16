@@ -33,6 +33,6 @@ urlpatterns = [
     path('customers/nouveaux/', views.placeholder, name='customer_new'),
 
     # Statistiques
-    path('statistiques/revenus/', views.placeholder, name='stats_revenue'),
-    path('statistiques/locations/', views.placeholder, name='stats_rentals'),
+    path('statistiques/revenus/', views.stats_revenue, name='stats_revenue'),
+    path('statistiques/locations/', views.stats_rentals, name='stats_rentals'),
 ]

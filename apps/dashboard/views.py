@@ -100,7 +100,6 @@ def customer_list(request):
         "customers": page_obj,
         "page_obj": page_obj
     }
-
     return render_page(request, "customer_list", context, title="Liste des clients")
 
 def placeholder(request):

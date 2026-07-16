@@ -22,8 +22,8 @@ urlpatterns = [
     path('reservations/<int:pk>/supprimer/', views.placeholder, name='booking_delete'),
 
     # Clients
-    path('clients/', views.placeholder, name='client_list'),
-    path('clients/nouveaux/', views.placeholder, name='client_new'),
+    path('customers/', views.customer_list, name='customer_list'),
+    path('customers/nouveaux/', views.placeholder, name='customer_new'),
 
     # Statistiques
     path('statistiques/revenus/', views.placeholder, name='stats_revenue'),

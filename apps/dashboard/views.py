@@ -1,7 +1,7 @@
 import json
 from django.core.paginator import Paginator
 from django.shortcuts import render
-from .models import Car, Booking
+from .models import Car, Booking, Customer
 
 
 
@@ -88,7 +88,20 @@ def booking_list(request):
         "page_obj": page_obj,
     }
     return render_page(request, "booking_list", context, title="Liste des réservations")
-    
+
+def customer_list(request):
+    customers = Customer.objects.all()
+
+    paginator = Paginator(customers, 10)  # 10 clients par page
+    page_number = request.GET.get("page", 1)
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        "customers": page_obj,
+        "page_obj": page_obj
+    }
+
+    return render_page(request, "customer_list", context, title="Liste des clients")
 
 def placeholder(request):
     return render_page(request, "placeholder", {}, title="Page en construction")

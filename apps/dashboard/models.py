@@ -47,12 +47,12 @@ class Customer(models.Model):
         verbose_name = "Customer"
         verbose_name_plural = "Customers"
 
-    @property
-    def image(self):
-        """
-        Retourne l'image stockée dans auth_user.image.
-        """
-        return self.user.image
+    # @property
+    # def image(self):
+    #     """
+    #     Retourne l'image stockée dans auth_user.image.
+    #     """
+    #     return self.user.image
 
     @property
     def full_name(self):

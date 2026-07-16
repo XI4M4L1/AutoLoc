@@ -7,9 +7,16 @@ urlpatterns = [
 
     # Gestion des voitures
     path('voitures/', views.car_list, name='car_list'),
-    path('voitures/ajouter/', views.placeholder, name='car_add'),
-    path('voitures/categories/', views.placeholder, name='car_categories'),
+    path('voitures/ajouter/', views.car_add, name='car_add'),
+   # path('voitures/categories/', views.placeholder, name='car_categories'),
+
+    path('voitures/categories/', views.category_list, name='car_categories'),
+    path('voitures/categories/ajouter/', views.category_add, name='category_add'),
+    path('voitures/categories/<int:pk>/supprimer/', views.category_delete, name='category_delete'),
     path('voitures/marques/', views.placeholder, name='car_brands'),
+
+    path('voitures/<int:pk>/modifier/', views.car_edit, name='car_edit'),
+    path('voitures/<int:pk>/supprimer/', views.car_delete, name='car_delete'),
 
     # Réservations
     path('reservations/', views.placeholder, name='reservation_list'),

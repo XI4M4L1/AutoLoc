@@ -7,25 +7,33 @@ urlpatterns = [
 
     # Gestion des voitures
     path('voitures/', views.car_list, name='car_list'),
-    path('voitures/ajouter/', views.placeholder, name='car_add'),
-    path('voitures/categories/', views.placeholder, name='car_categories'),
+    path('voitures/ajouter/', views.car_add, name='car_add'),
+   # path('voitures/categories/', views.placeholder, name='car_categories'),
+
+    path('voitures/categories/', views.category_list, name='car_categories'),
+    path('voitures/categories/ajouter/', views.category_add, name='category_add'),
+    path('voitures/categories/<int:pk>/supprimer/', views.category_delete, name='category_delete'),
     path('voitures/marques/', views.placeholder, name='car_brands'),
 
+    path('voitures/<int:pk>/modifier/', views.car_edit, name='car_edit'),
+    path('voitures/<int:pk>/supprimer/', views.car_delete, name='car_delete'),
+
     # Réservations
-    path('reservations/', views.placeholder, name='reservation_list'),
-    path('reservations/en-attente/', views.placeholder, name='reservation_pending'),
-    path('reservations/confirmees/', views.placeholder, name='reservation_confirmed'),
-    path('reservations/terminees/', views.placeholder, name='reservation_done'),
-    path('reservations/annulees/', views.placeholder, name='reservation_cancelled'),
-    path('reservations/<int:pk>/', views.placeholder, name='reservation_detail'),
-    path('reservations/<int:pk>/modifier/', views.placeholder, name='reservation_edit'),
-    path('reservations/<int:pk>/supprimer/', views.placeholder, name='reservation_delete'),
+    path('reservations/', views.booking_list, name='booking_list'),
+    path('reservations/en-attente/', views.booking_list, name='booking_pending'),
+    path('reservations/confirmées/', views.booking_list, name='booking_confirmed'),
+    path('reservations/terminées/', views.booking_list, name='booking_done'),
+    path('reservations/annulées/', views.booking_list, name='booking_cancelled'),
+    # path('reservations/<int:pk>/', views.placeholder, name='booking_detail'),
+    # path('reservations/<int:pk>/modifier/', views.placeholder, name='booking_edit'),
+    path('reservations/supprimer/', views.deleteBooking, name='booking_delete'),
 
     # Clients
-    path('clients/', views.placeholder, name='client_list'),
-    path('clients/nouveaux/', views.placeholder, name='client_new'),
+    path('customers/', views.customer_list, name='customer_list'),
+    path('customers/nouveaux/', views.customer_list, name='customer_new'),
+    path('customers/supprimer/', views.deleteCustomer, name='customer_delete'),
 
     # Statistiques
-    path('statistiques/revenus/', views.placeholder, name='stats_revenue'),
-    path('statistiques/locations/', views.placeholder, name='stats_rentals'),
+    path('statistiques/revenus/', views.stats_revenue, name='stats_revenue'),
+    path('statistiques/locations/', views.stats_rentals, name='stats_rentals'),
 ]

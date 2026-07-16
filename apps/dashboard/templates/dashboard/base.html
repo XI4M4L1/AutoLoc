@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +12,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js" defer></script>
   {% block extra_css %}{% endblock %}
 </head>
+
 <body>
   <div class="app">
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- ============ SIDEBAR ============ -->
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar__brand">
-        <span class="sidebar__brand-mark">AL</span>
+        <!--<span class="sidebar__brand-mark">AL</span> -->
         <span class="sidebar__brand-name">AutoLoc</span>
       </div>
       <div class="sidebar__divider"></div>
@@ -27,9 +29,12 @@
       <nav class="sidebar__nav" id="sidebarNav">
 
         <div class="sidebar__group">
-          <a href="{% url 'dashboard' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+          <a href="{% url 'dashboard' %}"
+            class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
             <span class="sidebar__link-main">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5Z" />
+              </svg>
               Tableau de bord
             </span>
           </a>
@@ -37,53 +42,83 @@
 
         <div class="sidebar__group">
           <p class="sidebar__group-title">Gestion des voitures</p>
-          <a href="{% url 'car_list' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'car_list' %}is-active{% endif %}">
+          <a href="{% url 'car_list' %}"
+            class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'car_list' %}is-active{% endif %}">
             <span class="sidebar__link-main">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M5 17 3.5 12A2 2 0 0 1 5.4 10h13.2a2 2 0 0 1 1.9 2L19 17M6 10l1.5-4A2 2 0 0 1 9.4 5h5.2a2 2 0 0 1 1.9 1.4L18 10"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M5 17 3.5 12A2 2 0 0 1 5.4 10h13.2a2 2 0 0 1 1.9 2L19 17M6 10l1.5-4A2 2 0 0 1 9.4 5h5.2a2 2 0 0 1 1.9 1.4L18 10" />
+              </svg>
               Liste des voitures
             </span>
             <span class="sidebar__link-count">{{ cars_count|default:"0" }}</span>
           </a>
-          <a href="{% url 'car_add' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_add' %}is-active{% endif %}">Ajouter une voiture</a>
-          <a href="{% url 'car_categories' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_categories' %}is-active{% endif %}">Catégories</a>
-          <a href="{% url 'car_brands' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_brands' %}is-active{% endif %}">Marques</a>
+          <a href="{% url 'car_add' %}"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_add' %}is-active{% endif %}">Ajouter
+            une voiture</a>
+          <a href="{% url 'car_categories' %}"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_categories' %}is-active{% endif %}">Catégories</a>
+          <!-- <a href="{% url 'car_brands' %}"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'car_brands' %}is-active{% endif %}">Marques</a> -->
         </div>
 
         <div class="sidebar__group">
           <p class="sidebar__group-title">Réservations</p>
-          <a href="{% url 'reservation_list' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'reservation_list' %}is-active{% endif %}">
+          <a href="{% url 'booking_list' %}"
+            class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'booking_list' %}is-active{% endif %}">
             <span class="sidebar__link-main">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>
               Toutes les réservations
             </span>
-            <span class="sidebar__link-count">{{ reservations_count|default:"0" }}</span>
+            <!-- <span class="sidebar__link-count">{{ bookings_count|default:"0" }}</span> -->
           </a>
-          <a href="{% url 'reservation_pending' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_pending' %}is-active{% endif %}">En attente</a>
-          <a href="{% url 'reservation_confirmed' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_confirmed' %}is-active{% endif %}">Confirmées</a>
-          <a href="{% url 'reservation_done' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_done' %}is-active{% endif %}">Terminées</a>
-          <a href="{% url 'reservation_cancelled' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'reservation_cancelled' %}is-active{% endif %}">Annulées</a>
+          <a href="{% url 'booking_pending' %}?status=pending"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'pending' %}is-active{% endif %}">
+            En attente
+          </a>
+          <a href="{% url 'booking_confirmed' %}?status=confirmed"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'confirmed' %}is-active{% endif %}">Confirmées</a>
+          <a href="{% url 'booking_done' %}?status=done"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'done' %}is-active{% endif %}">Terminées</a>
+          <a href="{% url 'booking_cancelled' %}?status=cancelled"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'cancelled' %}is-active{% endif %}">Annulées</a>
         </div>
 
         <div class="sidebar__group">
           <p class="sidebar__group-title">Clients</p>
-          <a href="{% url 'client_list' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'client_list' %}is-active{% endif %}">
+          <a href="{% url 'customer_list' %}"
+            class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'client_list' %}is-active{% endif %}">
             <span class="sidebar__link-main">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.7"/><path d="M15.7 12.3A5.2 5.2 0 0 1 21.5 17.2"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+                <circle cx="17.5" cy="9" r="2.7" />
+                <path d="M15.7 12.3A5.2 5.2 0 0 1 21.5 17.2" />
+              </svg>
               Liste des clients
             </span>
           </a>
-          <a href="{% url 'client_new' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'client_new' %}is-active{% endif %}">Nouveaux clients</a>
+          <a href="{% url 'customer_new' %}?list_type=new"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'client_new' %}is-active{% endif %}">Nouveaux
+            clients</a>
         </div>
 
         <div class="sidebar__group">
           <p class="sidebar__group-title">Statistiques</p>
-          <a href="{% url 'stats_revenue' %}" class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'stats_revenue' %}is-active{% endif %}">
+          <a href="{% url 'stats_revenue' %}"
+            class="sidebar__link js-ajax-link {% if request.resolver_match.url_name == 'stats_revenue' %}is-active{% endif %}">
             <span class="sidebar__link-main">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+              </svg>
               Revenus
             </span>
           </a>
-          <a href="{% url 'stats_rentals' %}" class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'stats_rentals' %}is-active{% endif %}">Locations</a>
+          <a href="{% url 'stats_rentals' %}"
+            class="sidebar__sublink js-ajax-link {% if request.resolver_match.url_name == 'stats_rentals' %}is-active{% endif %}">Locations</a>
         </div>
 
       </nav>
@@ -91,14 +126,18 @@
       <div class="sidebar__footer">
         <div class="sidebar__user">
           <div class="sidebar__user-info">
-            <img class="sidebar__user-avatar" src="{{ user.profile.avatar_url|default:'https://i.pravatar.cc/72?img=12' }}" alt="">
+            <img class="sidebar__user-avatar"
+              src="{{ user.profile.avatar_url|default:'https://i.pravatar.cc/72?img=12' }}" alt="">
             <div>
-              <p class="sidebar__user-name">{{ user.get_full_name|default:"Utilisateur" }}</p>
+              <p class="sidebar__user-name">{{ user.get_full_name|default:"Admin" }}</p>
               <p class="sidebar__user-role">{{ user.role|default:"Administrateur" }}</p>
             </div>
           </div>
           <a href="{% url 'logout' %}" class="sidebar__user-toggle js-ajax-link" aria-label="Déconnexion">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
           </a>
         </div>
       </div>
@@ -109,19 +148,22 @@
       <header class="topbar">
         <div class="topbar__left">
           <button class="topbar__menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
           </button>
           <h1 class="topbar__title" id="topbarTitle">{% block page_title %}Tableau de bord{% endblock %}</h1>
         </div>
         <div class="topbar__right">
+          {% block topbar_search%}
           <div class="topbar__search">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
             <input type="search" id="topbarSearch" placeholder="Rechercher…" aria-label="Rechercher">
           </div>
-          <button class="topbar__icon-btn" aria-label="Notifications">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-            {% if notifications_count %}<span class="topbar__icon-btn-dot"></span>{% endif %}
-          </button>
+          {% endblock %}
         </div>
       </header>
 
@@ -135,4 +177,5 @@
   <script src="{% static 'js/dashboard.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
+
 </html>

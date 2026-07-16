@@ -1,0 +1,57 @@
+<div class="page-head">
+  <p class="page-head__eyebrow">Gestion des voitures</p>
+  <h2 class="page-head__title">Modifier « {{ car.name }} »</h2>
+</div>
+
+<div class="form-panel">
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="form-alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+        {% if form.name.errors %}<p class="form-error">{{ form.name.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.brand.id_for_label }}">{{ form.brand.label }}</label>
+        {{ form.brand }}
+        {% if form.brand.errors %}<p class="form-error">{{ form.brand.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+        {{ form.category }}
+        {% if form.category.errors %}<p class="form-error">{{ form.category.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.price_per_day.id_for_label }}">{{ form.price_per_day.label }}</label>
+        {{ form.price_per_day }}
+        {% if form.price_per_day.errors %}<p class="form-error">{{ form.price_per_day.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+        {{ form.status }}
+        {% if form.status.errors %}<p class="form-error">{{ form.status.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="form-group form-group--full">
+        <label class="form-label" for="{{ form.image_url.id_for_label }}">{{ form.image_url.label }}</label>
+        {{ form.image_url }}
+        {% if form.image_url.errors %}<p class="form-error">{{ form.image_url.errors.0 }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{% url 'car_list' %}" class="btn btn--secondary js-ajax-link">Annuler</a>
+      <button type="submit" class="btn btn--primary">Mettre à jour</button>
+    </div>
+  </form>
+</div>

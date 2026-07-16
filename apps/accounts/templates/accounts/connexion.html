@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
+    <title>Connexion</title>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <img src="{% static 'image_catalogue/amarok.jpg' %}" alt="">
+    </div>
+
+    <div class="right">
+
+        <h1>Connexion</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="email"
+                name="email"
+                placeholder="Adresse email">
+
+            <input type="password"
+                name="mdp"
+                placeholder="Mot de passe">
+
+            <button type="submit">
+                Se connecter
+            </button>
+
+            <p>
+                Pas encore de compte ?
+                <a href="{% url 'inscription' %}">
+                    S'inscrire
+                </a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message.message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+</body>
+</html>

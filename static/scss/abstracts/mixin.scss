@@ -1,0 +1,10 @@
+@import"generalites.scss";
+@import"variables.scss";
+
+@mixin flexako($jc: center, $ai: center, $fd: row) {
+    display: flex;
+    justify-content: $jc;
+    align-items: $ai;
+    flex-direction: $fd;
+}
+

@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/acceuil.css' %}">
+    <title>Autoloc</title>
+</head>
+
+<body>
+    <header>
+        <h1>Auto<span>loc</span></h1>
+        <nav>
+            <ul>
+                <li><a href="#">Acceuil</a></li>
+                <li><a href={% url 'catalogue'%}>Catalogue</a></li>
+                <li><a href="{% url 'contact' %}">Contacts</a></li>
+                <li><a href="#">Profil</a></li>
+            </ul>
+        </nav>
+        {% if request.user.is_authenticated %}
+            <div class="auth-buttons">
+                <a href="{% url 'profil' %}"><button class="nav-btn nav-btn-ghost">Mon profil</button></a>
+                <a href="{% url 'deconnexion' %}"><button class="nav-btn nav-btn-logout">Déconnexion</button></a>
+            </div>
+        {% else %}
+            <div class="auth-buttons">
+                <a href="{% url 'connexion' %}"><button class="nav-btn nav-btn-ghost">Se connecter</button></a>
+                <a href="{% url 'inscription' %}"><button class="nav-btn nav-btn-primary">S'inscrire</button></a>
+            </div>
+        {% endif %}
+    </header>
+    <section id="acceuil">
+        <div class="contenu">
+            <h2>Bienvenue sur Auto<span>loc</span></h2>
+            <p>Votre prochaine aventure démarre avec nous,roulez avec style, voyagez avec confiance</p>
+            <button id="btn">Voir le catalogue</button>
+        </div>
+    </section>
+
+    <section id="vam">
+        <h2>Quelques voitures de notre entreprise</h2>
+        <div class="contenu1">
+            <div class="box1">
+                <img src="{% static 'image/toyotahilux.jpg' %}" alt="">
+                <h3>Toyota Hilux</h3>
+                <p>Une voiture fiable, polyvalente et performante</p>
+                <button id="btn2">Voir plus</button>
+            </div>
+            <div class="box1">
+                <img src="{% static 'image/raptor.jpeg' %}" alt="">
+                <h3>Ford Raptor</h3>
+                <p>Moteur puissant et design agressif.</p>
+                <button id="btn2">Voir plus</button>
+            </div>
+        </div>
+    </section>
+    <section id="apropos">
+        <h2>À propos de <span>nous</span></h2>
+        <div class="contenu2">
+            <div class="box2">
+                <h3>Notre mission</h3>
+                <p>Notre mission est de fournir des services de location de voitures fiables et abordables à nos
+                    clients. Nous nous engageons à offrir une expérience de location de voitures exceptionnelle, en
+                    mettant l'accent sur la satisfaction du client et la qualité du service.</p>
+            </div>
+            <div class="box2">
+                <h3>Notre vision</h3>
+                <p>Notre vision est de devenir le leader du marché de la location de voitures en offrant des services
+                    innovants et personnalisés à nos clients. Nous voulons être reconnus pour notre engagement envers la
+                    qualité, la fiabilité et l'excellence du service.</p>
+            </div>
+    </section>
+
+    <section id="histoire">
+        <h2>Notre <span>histoire</span></h2>
+        <p>Notre premier bureau a été ouvert 10 ans plus tôt, marquant le début de notre aventure dans le secteur de la
+            location de voitures.Depuis lors, nous avons continué à croître et à améliorer notre service.</p>
+        <div class="contenu3">
+            <div class="box3">
+                <img src="{% static 'image/sary1.webp' %}" alt="">
+                <div class="txt">
+                    <h3>2016</h3>
+                    <div class="tsipika"></div>
+                    <p>Notre dirigeant a eu l'idée de créer une entreprise de location de voitures.Nous avons débuté
+                        juste avec 2 voitures.</p>
+                </div>
+            </div>
+            <div class="box31">
+                <img src="{% static 'image/sary2.webp' %}" alt="">
+                <div class="txt">
+                    <h3>2018</h3>
+                    <div class="tsipika"></div>
+                    <p>Nous avons ajouté plusieurs véhicules à notre flotte.Les clients ont réagi favorablement à notre
+                        service.</p>
+                </div>
+            </div>
+            <div class="box32">
+                <img src="{% static 'image/sary3.webp' %}" alt="">
+                <div class="txt">
+                    <h3>2021</h3>
+                    <div class="tsipika"></div>
+                    <p>Nous avons ouvert notre premier bureau à Antananarivo. Et depuis , nous continuons à croître et à
+                        améliorer notre service.</p>
+                </div>
+            </div>
+            <div class="box33">
+                <img src="{% static 'image/sary4.webp' %}" alt="">
+                <div class="txt">
+                    <h3>2023</h3>
+                    <div class="tsipika"></div>
+                    <p>Nous avons continué à élargir notre réseau et à améliorer notre offre de service. Et nous avons
+                        également commencé à introduire de nouveaux modèles pour répondre aux besoins changeants des
+                        clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="offre">
+        <h4>__ Meilleurs offres</h4>
+        <h2>Véhicles du mois</h2>
+        <p>Contactez nous immédiatemment et reçevez une offre spéciale. Une remise de 10% pour résèrver une des voiture
+            du mois à tout moment</p>
+        <div class="contenu4">
+            <div class="box4">
+                <img src="{% static 'image/fort.jpg' %}" alt="">
+                <h3>Toyota Fortuner</h3>
+                <p>Une voiture puissante ,élégante et pratique</p>
+            </div>
+            <div class="box4">
+                <img src="{% static 'image/landcruise.jpg' %}" alt="">
+                <h3>Toyota Land Cruiser</h3>
+                <p>Une voiture polyvalente sur tout type de route</p>
+            </div>
+            <div class="box4">
+                <img src="{% static 'image/mono.jpg' %}" alt="">
+                <h3>Monospace</h3>
+                <p>Une voiture familiale, confortable et bien sécurisée pour les enfants.Très pratique pour les sorties
+                    familiales</p>
+            </div>
+        </div>
+    </section>
+    <section id="feedback">
+        <h4>__Feedback</h4>
+        <h2>Avis de nos clients</h2>
+        <p>Tous les jours plusieurs personnes louent des voitures pour aller travailler ou pour voyager ou simplement
+            pour sortir avec des amis</p>
+        <div class="contenu5">
+            <div class="box5">
+                <img src="{% static 'image/homme.jpeg' %}" alt="">
+                <p>"Service impeccable ! La réservation était simple, la voiture était propre et en excellent état.
+                    L'équipe a été très accueillante et professionnelle. Je recommande vivement cette agence."</p>
+                <h3>Robert Gonzales</h3>
+            </div>
+            <div class="box5">
+                <img src="{% static 'image/femme.jpeg' %}" alt="">
+                <p>"J'ai loué une voiture pour un week-end et tout s'est parfaitement déroulé. Les tarifs sont
+                    transparents, sans frais cachés, et le véhicule était confortable. Je reviendrai sans hésiter."</p>
+                <h3>Melanie Walker</h3>
+            </div>
+            <div class="box5">
+                <img src="{% static 'image/homme2.jpeg' %}" alt="">
+                <p>"Une excellente expérience du début à la fin. La prise en charge a été rapide, la voiture était comme
+                    neuve et le retour s'est fait en quelques minutes. Un service de qualité que je recommande à tous."
+                </p>
+                <h3>Adam West Jr</h3>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footbe">
+            <div class="foot1">
+                <h2>Auto<span>loc</span></h2>
+                <p>Votre meilleur service de location de voiture</p>
+                <button>Nous contacter</button>
+            </div>
+            <div class="foot2">
+                <h2>Contacts</h2>
+                <ul>
+                    <li>Position : Antananarivo - Antsobolo</li>
+                    <li>Téléphone : +261 34 00 000 00</li>
+                    <li>Email : autolocmada@gmail.com</li>
+                    <li>Facebook : www/autoloc/facebook.com</li>
+                    <li>Instagram : Autoloc_mada</li>
+                </ul>
+            </div>
+            <div class="foot2">
+                <h2>Navigation</h2>
+                <ul>
+                    <li><a href="#">Acceuil</a></li>
+                    <li><a href="#">Catalogue</a></li>
+                    <li><a href="#">Contacts</a></li>
+                    <li><a href="#">Profil</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copy">
+            <p>&copy;Copyright Autoloc 2026</p>
+        </div>
+    </footer>
+</body>
+
+</html>

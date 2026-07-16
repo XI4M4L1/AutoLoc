@@ -1,0 +1,66 @@
+
+from django.db import models
+from django.contrib.auth.models import User
+
+
+class Vehicule(models.Model):
+    CATEGORIE_CHOICES = [
+        ('citadine', 'Citadine'),
+        ('berline', 'Berline'),
+        ('suv', '4x4'),
+        ('sportive', 'Sportive'),
+        ('utilitaire', 'Utilitaire'),
+    ]
+    BOITE_CHOICES = [
+        ('Manuelle', 'Manuelle'),
+        ('Automatique', 'Automatique'),
+    ]
+    STATUT_CHOICES = [
+        ('dispo', 'Disponible'),
+        ('reserve', 'Réservé'),
+        ('entretien', 'En entretien'),
+    ]
+
+    categorie = models.CharField(max_length=20, choices=CATEGORIE_CHOICES)
+    marque = models.CharField(max_length=50)
+    modele = models.CharField(max_length=50)
+    image = models.CharField(max_length=200, help_text="Nom du fichier, ex: citroen_c3.jpg")
+    tarif_jour = models.PositiveIntegerField(help_text="Tarif par jour en MGA")
+    motorisation = models.CharField(max_length=30)
+    places = models.PositiveSmallIntegerField()
+    annee = models.PositiveSmallIntegerField()
+    boite = models.CharField(max_length=20, choices=BOITE_CHOICES)
+    consommation = models.DecimalField(max_digits=4, decimal_places=1, help_text="L/100km")
+    transmission = models.CharField(max_length=30)
+    caution = models.PositiveIntegerField()
+    statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='dispo')
+
+    def __str__(self):
+        return f"{self.marque} {self.modele}"
+
+
+class Reservation(models.Model):
+    STATUT_CHOICES = [
+        ('en_attente', 'En attente'),
+        ('confirmee', 'Confirmée'),
+        ('annulee', 'Annulée'),
+        ('terminee', 'Terminée'),
+    ]
+
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reservations')
+    vehicule = models.ForeignKey(Vehicule, on_delete=models.CASCADE, related_name='reservations')
+    date_debut = models.DateField()
+    date_fin = models.DateField()
+    statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='en_attente')
+    date_creation = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.utilisateur} → {self.vehicule} ({self.date_debut} → {self.date_fin})"
+
+    @property
+    def nombre_jours(self):
+        return (self.date_fin - self.date_debut).days
+
+    @property
+    def montant_total(self):
+        return self.nombre_jours * self.vehicule.tarif_jour

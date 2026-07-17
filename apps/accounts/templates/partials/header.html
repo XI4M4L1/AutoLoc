@@ -105,9 +105,6 @@
             <li><a href="{% url 'accueil' %}">Accueil</a></li>
             <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
             <li><a href="{% url 'contact' %}">Contacts</a></li>
-            {% if request.user.is_authenticated %}
-            <li><a href="{% url 'profil' %}">Profil</a></li>
-            {% endif %}
         </ul>
     </nav>
     {% if request.user.is_authenticated %}

@@ -64,10 +64,10 @@
     font-size: 12px;
     font-weight: 600;
   }
-  .status-pending   { background: #fff4e5; color: #b76e00; }
-  .status-confirmed { background: #e8f4ff; color: #0b6bcb; }
-  .status-done      { background: #e9f9ee; color: #17803d; }
-  .status-cancelled { background: #fdeeee; color: #c62828; }
+  .status-en_attente { background: #fff4e5; color: #b76e00; }
+  .status-confirmee  { background: #e8f4ff; color: #0b6bcb; }
+  .status-terminee   { background: #e9f9ee; color: #17803d; }
+  .status-annulee    { background: #fdeeee; color: #c62828; }
 
   .stats-pagination {
     display: flex;
@@ -95,13 +95,13 @@
     <tbody>
       {% for b in bookings %}
       <tr>
-        <td>{{ b.customer.full_name }}</td>
-        <td>{{ b.car }}</td>
-        <td class="amount">{{ b.price|floatformat:0 }} Ar</td>
+        <td>{{ b.utilisateur.get_full_name|default:b.utilisateur.username }}</td>
+        <td>{{ b.vehicule.marque }} {{ b.vehicule.modele }}</td>
+        <td class="amount">{{ b.montant_total|floatformat:0 }} Ar</td>
         <td>
-          <span class="status-badge status-{{ b.status }}">{{ b.get_status_display }}</span>
+          <span class="status-badge status-{{ b.statut }}">{{ b.get_statut_display }}</span>
         </td>
-        <td>{{ b.start_date }}</td>
+        <td>{{ b.date_debut }}</td>
       </tr>
       {% empty %}
       <tr><td colspan="5" style="text-align:center; color:#999; padding:30px;">Aucune réservation.</td></tr>
@@ -114,7 +114,6 @@
     {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&period={{ current_period }}">Suiv. &raquo;</a>{% endif %}
   </div>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 (function() {

@@ -1,14 +1,7 @@
-<div class="page-head">
-  <p class="page-head__eyebrow">Gestion des voitures</p>
-  <h2 class="page-head__title">Catégories</h2>
-</div>
-
-<div class="table-panel">
+<section class="table-panel">
   <div class="table-panel__head">
-    <p class="table-panel__head-title">Toutes les catégories</p>
-    <a href="{% url 'category_add' %}" class="btn btn--primary js-ajax-link">+ Ajouter</a>
+    <h2 class="table-panel__head-title">Catégories</h2>
   </div>
-
   <div class="table-scroll">
     <table class="data-table">
       <thead>
@@ -20,22 +13,29 @@
       <tbody>
         {% for cat in categories %}
         <tr>
-          <td>{{ cat.name }}</td>
+          <td class="data-table__name">{{ cat.name }}</td>
           <td>
             <div class="row-actions">
-              <form method="post" action="{% url 'category_delete' cat.pk %}" class="js-delete-form" style="display:contents;">
+              <form method="post" action="{% url 'category_delete' cat.pk %}"
+                onsubmit="return confirm('Supprimer cette catégorie ?');" style="display:inline;">
                 {% csrf_token %}
                 <button type="submit" class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" />
+                  </svg>
                 </button>
               </form>
             </div>
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="2" class="data-table__muted">Aucune catégorie pour l'instant.</td></tr>
+        <tr>
+          <td colspan="2" class="data-table__muted" style="text-align:center; padding: 2rem;">
+            Aucune catégorie enregistrée pour le moment.
+          </td>
+        </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-</div>
+</section>

@@ -3,6 +3,8 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
 from .models import Message
+from apps.dashboard.models import Customer
+
 
 
 def inscription(request):
@@ -20,13 +22,14 @@ def inscription(request):
             messages.error(request, "Un compte existe déjà avec cet email.")
             return render(request, 'accounts/inscription.html')
 
-        User.objects.create_user(
+        user = User.objects.create_user(
             username=email,
             email=email,
             password=mdp,
             first_name=prenom,
             last_name=nom,
         )
+        Customer.objects.create(user=user)
         messages.success(request, "Compte créé avec succès, vous pouvez vous connecter.")
         return redirect('connexion')
 

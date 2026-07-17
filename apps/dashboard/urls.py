@@ -26,6 +26,7 @@ urlpatterns = [
     path('reservations/annulées/', views.booking_list, name='booking_cancelled'),
     # path('reservations/<int:pk>/', views.placeholder, name='booking_detail'),
     # path('reservations/<int:pk>/modifier/', views.placeholder, name='booking_edit'),
+    path('reservations/valider/', views.confirmBooking, name='booking_confirm'),
     path('reservations/supprimer/', views.deleteBooking, name='booking_delete'),
 
     # Clients

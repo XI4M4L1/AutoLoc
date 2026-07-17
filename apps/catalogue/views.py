@@ -21,7 +21,7 @@ def vehicules_json(request):
             'id': v.id,
             'marque': v.marque,
             'modele': v.modele,
-            'img': v.image,
+            'img': v.image_src,
             'tarif': v.tarif_jour,
             'motorisation': v.motorisation,
             'places': v.places,

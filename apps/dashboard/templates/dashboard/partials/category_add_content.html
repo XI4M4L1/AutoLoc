@@ -6,11 +6,16 @@
 <div class="form-panel">
   <form method="post" novalidate>
     {% csrf_token %}
-    <div class="form-group form-group--full" style="margin-bottom:1.5rem;">
+    {% if form.non_field_errors %}
+      <div class="form-alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="form-group">
       <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
       {{ form.name }}
       {% if form.name.errors %}<p class="form-error">{{ form.name.errors.0 }}</p>{% endif %}
     </div>
+
     <div class="form-actions">
       <a href="{% url 'car_categories' %}" class="btn btn--secondary js-ajax-link">Annuler</a>
       <button type="submit" class="btn btn--primary">Enregistrer</button>

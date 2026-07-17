@@ -21,19 +21,19 @@
         <tr>
           <td>
             <div class="data-table__person">
-              {% if car.image_url %}
-                <img class="data-table__avatar" src="{{ car.image_url }}" alt="">
+              {% if car.image_src %}
+                <img class="data-table__avatar" src="{{ car.image_src }}" alt="">
               {% endif %}
-              <span class="data-table__name">{{ car.name }}</span>
+              <span class="data-table__name">{{ car.modele }}</span>
             </div>
           </td>
-          <td class="data-table__muted">{{ car.brand }}</td>
-          <td class="data-table__muted">{{ car.category|default:"—" }}</td>
-          <td>{{ car.price_per_day }} Ar</td>
+          <td class="data-table__muted">{{ car.marque }}</td>
+          <td class="data-table__muted">{{ car.get_categorie_display|default:"—" }}</td>
+          <td>{{ car.tarif_jour }} Ar</td>
           <td>
-            {% if car.status == "available" %}
+            {% if car.statut == "dispo" %}
               <span class="status-badge status-badge--active">Disponible</span>
-            {% elif car.status == "rented" %}
+            {% elif car.statut == "reserve" %}
               <span class="status-badge status-badge--pending">Louée</span>
             {% else %}
               <span class="status-badge status-badge--inactive">Maintenance</span>

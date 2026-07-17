@@ -75,16 +75,16 @@
             </span>
             <!-- <span class="sidebar__link-count">{{ bookings_count|default:"0" }}</span> -->
           </a>
-          <a href="{% url 'booking_pending' %}?status=pending"
-            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'pending' %}is-active{% endif %}">
+          <a href="{% url 'booking_pending' %}?status=en_attente"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'en_attente' %}is-active{% endif %}">
             En attente
           </a>
-          <a href="{% url 'booking_confirmed' %}?status=confirmed"
-            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'confirmed' %}is-active{% endif %}">Confirmées</a>
-          <a href="{% url 'booking_done' %}?status=done"
-            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'done' %}is-active{% endif %}">Terminées</a>
-          <a href="{% url 'booking_cancelled' %}?status=cancelled"
-            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'cancelled' %}is-active{% endif %}">Annulées</a>
+          <a href="{% url 'booking_confirmed' %}?status=confirmee"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'confirmee' %}is-active{% endif %}">Confirmées</a>
+          <a href="{% url 'booking_done' %}?status=terminee"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'terminee' %}is-active{% endif %}">Terminées</a>
+          <a href="{% url 'booking_cancelled' %}?status=annulee"
+            class="sidebar__sublink js-ajax-link {% if request.GET.status == 'annulee' %}is-active{% endif %}">Annulées</a>
         </div>
 
         <div class="sidebar__group">

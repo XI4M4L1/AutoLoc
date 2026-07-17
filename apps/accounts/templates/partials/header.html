@@ -1,0 +1,124 @@
+{% load static %}
+<style>
+  header.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 1vw 6vw;
+    background: white;
+    backdrop-filter: blur(0.2vw);
+    z-index: 1000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  header.site-header h1 {
+    font-size: 2vw;
+    color: #14213d;
+    margin: 0;
+  }
+
+  header.site-header h1 span {
+    color: #fca311;
+  }
+
+  header.site-header nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    gap: 3vw;
+    margin: 0;
+    padding: 0;
+  }
+
+  header.site-header nav ul li a {
+    text-decoration: none;
+    color: #14213d;
+    font-size: 1vw;
+  }
+
+  header.site-header nav ul li a:hover {
+    color: #fca311;
+  }
+
+  header.site-header .auth-buttons {
+    display: flex;
+    gap: 0.8vw;
+    align-items: center;
+  }
+
+  header.site-header .nav-btn {
+    padding: 0.6vw 1.4vw;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.9vw;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  header.site-header .nav-btn:active {
+    transform: scale(0.96);
+  }
+
+  header.site-header .nav-btn-ghost {
+    background: transparent;
+    border: 1.5px solid #14213d;
+    color: #14213d;
+  }
+
+  header.site-header .nav-btn-ghost:hover {
+    background: #14213d;
+    color: white;
+  }
+
+  header.site-header .nav-btn-primary {
+    background: #fca311;
+    color: #14213d;
+  }
+
+  header.site-header .nav-btn-primary:hover {
+    opacity: 0.85;
+  }
+
+  header.site-header .nav-btn-logout {
+    background: transparent;
+    border: 1.5px solid #D64545;
+    color: #D64545;
+  }
+
+  header.site-header .nav-btn-logout:hover {
+    background: #D64545;
+    color: white;
+  }
+</style>
+
+<header class="site-header">
+    <h1>Auto<span>loc</span></h1>
+    <nav>
+        <ul>
+            <li><a href="{% url 'accueil' %}">Accueil</a></li>
+            <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+            <li><a href="{% url 'contact' %}">Contacts</a></li>
+            {% if request.user.is_authenticated %}
+            <li><a href="{% url 'profil' %}">Profil</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% if request.user.is_authenticated %}
+        <div class="auth-buttons">
+            <a href="{% url 'profil' %}"><button class="nav-btn nav-btn-ghost">Mon profil</button></a>
+            <a href="{% url 'deconnexion' %}"><button class="nav-btn nav-btn-logout">Déconnexion</button></a>
+        </div>
+    {% else %}
+        <div class="auth-buttons">
+            <a href="{% url 'connexion' %}"><button class="nav-btn nav-btn-ghost">Se connecter</button></a>
+            <a href="{% url 'inscription' %}"><button class="nav-btn nav-btn-primary">S'inscrire</button></a>
+        </div>
+    {% endif %}
+</header>

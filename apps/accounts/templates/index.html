@@ -10,33 +10,13 @@
 </head>
 
 <body>
-    <header>
-        <h1>Auto<span>loc</span></h1>
-        <nav>
-            <ul>
-                <li><a href="#">Acceuil</a></li>
-                <li><a href={% url 'catalogue'%}>Catalogue</a></li>
-                <li><a href="{% url 'contact' %}">Contacts</a></li>
-                <li><a href="#">Profil</a></li>
-            </ul>
-        </nav>
-        {% if request.user.is_authenticated %}
-            <div class="auth-buttons">
-                <a href="{% url 'profil' %}"><button class="nav-btn nav-btn-ghost">Mon profil</button></a>
-                <a href="{% url 'deconnexion' %}"><button class="nav-btn nav-btn-logout">Déconnexion</button></a>
-            </div>
-        {% else %}
-            <div class="auth-buttons">
-                <a href="{% url 'connexion' %}"><button class="nav-btn nav-btn-ghost">Se connecter</button></a>
-                <a href="{% url 'inscription' %}"><button class="nav-btn nav-btn-primary">S'inscrire</button></a>
-            </div>
-        {% endif %}
-    </header>
+    {% include 'partials/header.html' %}
+
     <section id="acceuil">
         <div class="contenu">
             <h2>Bienvenue sur Auto<span>loc</span></h2>
             <p>Votre prochaine aventure démarre avec nous,roulez avec style, voyagez avec confiance</p>
-            <button id="btn">Voir le catalogue</button>
+            <a href="{% url 'catalogue' %}"><button id="btn">Voir le catalogue</button></a>
         </div>
     </section>
 
@@ -47,31 +27,35 @@
                 <img src="{% static 'image/toyotahilux.jpg' %}" alt="">
                 <h3>Toyota Hilux</h3>
                 <p>Une voiture fiable, polyvalente et performante</p>
-                <button id="btn2">Voir plus</button>
+                <a href="{% url 'catalogue' %}"><button id="btn2">Voir plus</button></a>
             </div>
             <div class="box1">
                 <img src="{% static 'image/raptor.jpeg' %}" alt="">
                 <h3>Ford Raptor</h3>
                 <p>Moteur puissant et design agressif.</p>
-                <button id="btn2">Voir plus</button>
+                <a href="{% url 'catalogue' %}"><button id="btn2">Voir plus</button></a>
             </div>
         </div>
     </section>
+
     <section id="apropos">
-        <h2>À propos de <span>nous</span></h2>
-        <div class="contenu2">
-            <div class="box2">
-                <h3>Notre mission</h3>
-                <p>Notre mission est de fournir des services de location de voitures fiables et abordables à nos
-                    clients. Nous nous engageons à offrir une expérience de location de voitures exceptionnelle, en
-                    mettant l'accent sur la satisfaction du client et la qualité du service.</p>
+        <div class="apropos-card">
+            <h2>À propos de <span>nous</span></h2>
+            <div class="contenu2">
+                <div class="box2">
+                    <h3>Notre mission</h3>
+                    <p>Notre mission est de fournir des services de location de voitures fiables et abordables à nos
+                        clients. Nous nous engageons à offrir une expérience de location de voitures exceptionnelle, en
+                        mettant l'accent sur la satisfaction du client et la qualité du service.</p>
+                </div>
+                <div class="box2">
+                    <h3>Notre vision</h3>
+                    <p>Notre vision est de devenir le leader du marché de la location de voitures en offrant des services
+                        innovants et personnalisés à nos clients. Nous voulons être reconnus pour notre engagement envers la
+                        qualité, la fiabilité et l'excellence du service.</p>
+                </div>
             </div>
-            <div class="box2">
-                <h3>Notre vision</h3>
-                <p>Notre vision est de devenir le leader du marché de la location de voitures en offrant des services
-                    innovants et personnalisés à nos clients. Nous voulons être reconnus pour notre engagement envers la
-                    qualité, la fiabilité et l'excellence du service.</p>
-            </div>
+        </div>
     </section>
 
     <section id="histoire">
@@ -118,6 +102,7 @@
             </div>
         </div>
     </section>
+
     <section id="offre">
         <h4>__ Meilleurs offres</h4>
         <h2>Véhicles du mois</h2>
@@ -125,23 +110,30 @@
             du mois à tout moment</p>
         <div class="contenu4">
             <div class="box4">
-                <img src="{% static 'image/fort.jpg' %}" alt="">
-                <h3>Toyota Fortuner</h3>
-                <p>Une voiture puissante ,élégante et pratique</p>
+                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
+                    <img src="{% static 'image/fort.jpg' %}" alt="">
+                    <h3>Toyota Fortuner</h3>
+                    <p>Une voiture puissante ,élégante et pratique</p>
+                </a>
             </div>
             <div class="box4">
-                <img src="{% static 'image/landcruise.jpg' %}" alt="">
-                <h3>Toyota Land Cruiser</h3>
-                <p>Une voiture polyvalente sur tout type de route</p>
+                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
+                    <img src="{% static 'image/landcruise.jpg' %}" alt="">
+                    <h3>Toyota Land Cruiser</h3>
+                    <p>Une voiture polyvalente sur tout type de route</p>
+                </a>
             </div>
             <div class="box4">
-                <img src="{% static 'image/mono.jpg' %}" alt="">
-                <h3>Monospace</h3>
-                <p>Une voiture familiale, confortable et bien sécurisée pour les enfants.Très pratique pour les sorties
-                    familiales</p>
+                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
+                    <img src="{% static 'image/mono.jpg' %}" alt="">
+                    <h3>Monospace</h3>
+                    <p>Une voiture familiale, confortable et bien sécurisée pour les enfants.Très pratique pour les sorties
+                        familiales</p>
+                </a>
             </div>
         </div>
     </section>
+
     <section id="feedback">
         <h4>__Feedback</h4>
         <h2>Avis de nos clients</h2>
@@ -169,12 +161,13 @@
             </div>
         </div>
     </section>
+
     <footer>
         <div class="footbe">
             <div class="foot1">
                 <h2>Auto<span>loc</span></h2>
                 <p>Votre meilleur service de location de voiture</p>
-                <button>Nous contacter</button>
+                <a href="{% url 'contact' %}"><button>Nous contacter</button></a>
             </div>
             <div class="foot2">
                 <h2>Contacts</h2>
@@ -189,10 +182,10 @@
             <div class="foot2">
                 <h2>Navigation</h2>
                 <ul>
-                    <li><a href="#">Acceuil</a></li>
-                    <li><a href="#">Catalogue</a></li>
-                    <li><a href="#">Contacts</a></li>
-                    <li><a href="#">Profil</a></li>
+                    <li><a href="{% url 'accueil' %}">Acceuil</a></li>
+                    <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+                    <li><a href="{% url 'contact' %}">Contacts</a></li>
+                    <li><a href="{% url 'profil' %}">Profil</a></li>
                 </ul>
             </div>
         </div>

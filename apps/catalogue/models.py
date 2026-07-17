@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -24,7 +23,8 @@ class Vehicule(models.Model):
     categorie = models.CharField(max_length=20, choices=CATEGORIE_CHOICES)
     marque = models.CharField(max_length=50)
     modele = models.CharField(max_length=50)
-    image = models.CharField(max_length=200, help_text="Nom du fichier, ex: citroen_c3.jpg")
+    image = models.CharField(max_length=200, blank=True, help_text="Nom du fichier, ex: citroen_c3.jpg")
+    image_url = models.URLField(blank=True, help_text="URL externe (optionnel, pour les voitures ajoutées via l'admin)")
     tarif_jour = models.PositiveIntegerField(help_text="Tarif par jour en MGA")
     motorisation = models.CharField(max_length=30)
     places = models.PositiveSmallIntegerField()
@@ -37,6 +37,16 @@ class Vehicule(models.Model):
 
     def __str__(self):
         return f"{self.marque} {self.modele}"
+
+    @property
+    def image_src(self):
+        """Retourne l'URL d'affichage : externe si définie, sinon le fichier local avec le bon chemin."""
+        if self.image_url:
+            return self.image_url
+        if self.image:
+            from django.templatetags.static import static
+            return static(f'image_catalogue/{self.image}')
+        return ''
 
 
 class Reservation(models.Model):

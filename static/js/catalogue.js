@@ -51,9 +51,6 @@ const statutLabels = {
     entretien: "En entretien"
 };
 
-// Le chemin de base des images, injecté depuis le template (voir catalogue.html)
-const IMAGE_BASE = window.CATALOGUE_IMAGE_BASE || '/static/image_catalogue/';
-
 let vehiclesData = {};
 
 function renderVehicleCard(v, index, category) {
@@ -61,7 +58,7 @@ function renderVehicleCard(v, index, category) {
     return `
         <article class="vehicle-card" data-category="${category}" data-index="${index}">
             <div class="vehicle-visual">
-                <img class="vehicle-photo" src="${IMAGE_BASE}${v.img}" alt="${v.marque} ${v.modele}">
+                <img class="vehicle-photo" src="${v.img}" alt="${v.marque} ${v.modele}">
             </div>
             <div class="vehicle-info">
                 <div class="vehicle-availability" data-status="${v.statut}">
@@ -132,7 +129,7 @@ const specList = document.getElementById('specList');
 const modalClose = document.getElementById('modalClose');
 
 function openModal(v) {
-    modalPhoto.src = IMAGE_BASE + v.img;
+    modalPhoto.src = v.img;
     modalName.textContent = `${v.marque} ${v.modele}`;
     const specs = [
         { label: "Motorisation", value: v.motorisation },

@@ -1,5 +1,6 @@
 from django import forms
-from .models import Car, Category
+from .models import Category
+from apps.catalogue.models import Vehicule
 
 
 class CategoryForm(forms.ModelForm):
@@ -14,44 +15,38 @@ class CategoryForm(forms.ModelForm):
         }
 
 
-class CarForm(forms.ModelForm):
+class VehiculeForm(forms.ModelForm):
     class Meta:
-        model = Car
-        fields = ["name", "brand", "category", "price_per_day", "status", "image_url"]
+        model = Vehicule
+        fields = ["marque", "modele", "categorie", "tarif_jour", "statut", "image_url",
+                  "motorisation", "places", "annee", "boite", "consommation", "transmission", "caution"]
         labels = {
-            "name": "Nom du modèle",
-            "brand": "Marque",
-            "category": "Catégorie",
-            "price_per_day": "Prix par jour (Ar)",
-            "status": "Statut",
-            "image_url": "URL de l'image",
+            "marque": "Marque",
+            "modele": "Nom du modèle",
+            "categorie": "Catégorie",
+            "tarif_jour": "Prix par jour (Ar)",
+            "statut": "Statut",
+            "image_url": "URL de l'image (optionnel)",
+            "motorisation": "Motorisation",
+            "places": "Places",
+            "annee": "Année",
+            "boite": "Boîte",
+            "consommation": "Consommation (L/100km)",
+            "transmission": "Transmission",
+            "caution": "Caution (Ar)",
         }
         widgets = {
-            "name": forms.TextInput(attrs={
-                "class": "form-input", "placeholder": "Ex: Peugeot 208"
-            }),
-            "brand": forms.TextInput(attrs={
-                "class": "form-input", "placeholder": "Ex: Peugeot"
-            }),
-            "price_per_day": forms.NumberInput(attrs={
-                "class": "form-input", "placeholder": "0.00", "step": "0.01"
-            }),
-            "status": forms.Select(attrs={"class": "form-select"}),
-            "image_url": forms.URLInput(attrs={
-                "class": "form-input", "placeholder": "https://..."
-            }),
+            "marque": forms.TextInput(attrs={"class": "form-input", "placeholder": "Ex: Peugeot"}),
+            "modele": forms.TextInput(attrs={"class": "form-input", "placeholder": "Ex: 208"}),
+            "categorie": forms.Select(attrs={"class": "form-select"}),
+            "tarif_jour": forms.NumberInput(attrs={"class": "form-input"}),
+            "statut": forms.Select(attrs={"class": "form-select"}),
+            "image_url": forms.URLInput(attrs={"class": "form-input", "placeholder": "https://..."}),
+            "motorisation": forms.TextInput(attrs={"class": "form-input"}),
+            "places": forms.NumberInput(attrs={"class": "form-input"}),
+            "annee": forms.NumberInput(attrs={"class": "form-input"}),
+            "boite": forms.Select(attrs={"class": "form-select"}),
+            "consommation": forms.NumberInput(attrs={"class": "form-input", "step": "0.1"}),
+            "transmission": forms.TextInput(attrs={"class": "form-input"}),
+            "caution": forms.NumberInput(attrs={"class": "form-input"}),
         }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Transforme le champ texte "category" en liste déroulante
-        # basée sur les catégories existantes dans la table Category.
-        choices = [("", "— Choisir une catégorie —")] + list(
-            Category.objects.values_list("name", "name")
-        )
-        self.fields["category"] = forms.ChoiceField(
-            choices=choices,
-            required=False,
-            label="Catégorie",
-            widget=forms.Select(attrs={"class": "form-select"}),
-        )

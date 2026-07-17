@@ -1,5 +1,6 @@
 import json
 from datetime import timedelta
+from collections import defaultdict
 
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
@@ -7,10 +8,9 @@ from django.db.models import Sum, Count, Avg, Q
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
 
-from .forms import CarForm, CategoryForm
-from .models import Car, Category, Booking, Customer
-
-
+from .forms import VehiculeForm, CategoryForm
+from .models import Category, Customer
+from apps.catalogue.models import Vehicule, Reservation
 
 
 def render_page(request, page_template, context=None, title="AutoLoc"):
@@ -23,7 +23,7 @@ def render_page(request, page_template, context=None, title="AutoLoc"):
         template = f"dashboard/{page_template}.html"
         context["page_title"] = title
 
-    context["cars_count"] = Car.objects.count()
+    context["cars_count"] = Vehicule.objects.count()
 
     response = render(request, template, context)
     response["X-Page-Title"] = title
@@ -31,16 +31,17 @@ def render_page(request, page_template, context=None, title="AutoLoc"):
 
 
 def dashboard(request):
+    total_revenue = sum(r.montant_total for r in Reservation.objects.exclude(statut="annulee"))
     context = {
         "stats": [
-            {"label": "Utilisateurs", "value": "12 540", "delta": "12,5%",
+            {"label": "Utilisateurs", "value": Customer.objects.count(), "delta": "12,5%",
              "positive": True, "variant": "primary", "icon": "car"},
-            {"label": "Commandes", "value": "320", "delta": "8,1%",
+            {"label": "Réservations", "value": Reservation.objects.count(), "delta": "8,1%",
              "positive": True, "variant": "info", "icon": "booking"},
-            {"label": "Revenus", "value": "24 800 000 Ar", "delta": "15,3%",
+            {"label": "Revenus", "value": f"{total_revenue:,.0f} Ar".replace(",", " "), "delta": "15,3%",
              "positive": True, "variant": "success", "icon": "revenue"},
-            {"label": "Location", "value": "0", "delta": "3,2%",
-             "positive": False, "variant": "danger", "icon": "return"},
+            {"label": "Véhicules", "value": Vehicule.objects.count(), "delta": "3,2%",
+             "positive": True, "variant": "danger", "icon": "return"},
         ],
         "revenue_chart": {
             "labels_json": json.dumps(["Jan", "Fév", "Mar", "Avr", "Mai", "Jun"]),
@@ -48,131 +49,55 @@ def dashboard(request):
             "target_json": json.dumps([4500, 8000, 11500, 14000, 17500, 21000]),
             "selected_year": "2026",
         },
-        "recent_orders": [],   # remplace par Reservation.objects.select_related(...)... plus tard
-        "reservations_count": 0,
+        "recent_orders": [],
+        "reservations_count": Reservation.objects.count(),
     }
     return render_page(request, "dashboard", context, title="Tableau de bord")
 
 
 def car_list(request):
     query = request.GET.get("q", "").strip()
-
-    cars = Car.objects.all()
+    cars = Vehicule.objects.all()
     if query:
         cars = cars.filter(
-            Q(name__icontains=query) |
-            Q(brand__icontains=query) |
-            Q(category__icontains=query)
+            Q(marque__icontains=query) |
+            Q(modele__icontains=query) |
+            Q(categorie__icontains=query)
         )
-
     paginator = Paginator(cars, 8)
-    page_number = request.GET.get("page", 1)
-    page_obj = paginator.get_page(page_number)
-
-    context = {
-        "cars": page_obj,
-        "page_obj": page_obj,
-        "query": query,
-    }
+    page_obj = paginator.get_page(request.GET.get("page", 1))
+    context = {"cars": page_obj, "page_obj": page_obj, "query": query}
     return render_page(request, "car_list", context, title="Liste des voitures")
 
-def booking_list(request):
-
-    query = request.GET.get("q", "").strip()
-
-    status = request.GET.get("status", "").strip()
-
-    bookings = Booking.objects.all()
-    if status:
-        bookings = bookings.filter(status=status)
-    if query:
-        from django.db.models import Q
-        bookings = bookings.filter(
-            Q(car__name__icontains=query) |
-            Q(customer__user__username__icontains=query) |
-            Q(customer__user__first_name__icontains=query) |
-            Q(customer__user__last_name__icontains=query)
-        )
-
-    paginator = Paginator(bookings, 10)  # 10 réservations par page
-    page_number = request.GET.get("page", 1)
-    page_obj = paginator.get_page(page_number)
-
-    context = {
-        "bookings": page_obj,
-        "page_obj": page_obj,
-        "query": query
-    }
-    return render_page(request, "booking_list", context, title="Liste des réservations")
-
-def customer_list(request):
-    query = request.GET.get("q", "").strip()
-    list_type = request.GET.get("list_type", "").strip()
-
-
-    customers = Customer.objects.all()
-    if list_type == "new":
-        customers = customers.order_by("-created_at")[:5]
-    if query:
-        from django.db.models import Q
-        customers = customers.filter(
-            Q(user__username__icontains=query) |
-            Q(user__first_name__icontains=query) |
-            Q(user__last_name__icontains=query)
-        )
-
-    paginator = Paginator(customers, 10)  # 10 clients par page
-    page_number = request.GET.get("page", 1)
-    page_obj = paginator.get_page(page_number)
-
-    context = {
-        "customers": page_obj,
-        "page_obj": page_obj,
-        "query": query
-    }
-    return render_page(request, "customer_list", context, title="Liste des clients")
-
-
-def deleteBooking(request):
-    deleteID = request.GET.get("delete_booking", 0)
-
-    if deleteID:
-        try:
-            booking = Booking.objects.get(id=deleteID)
-            booking.delete()
-            return redirect("booking_list")
-        except Booking.DoesNotExist:
-            return redirect("booking_list")
-def deleteCustomer(request):
-    deleteID = request.GET.get("delete_customer", 0)
-    if deleteID:
-        try:
-            customer = Customer.objects.get(id=deleteID)
-            customer.delete()
-            return redirect("customer_list")
-
-        except Customer.DoesNotExist:
-            return redirect("customer_list")
-
-def placeholder(request):
-    return render_page(request, "placeholder", {}, title="Page en construction")
-
-
-def logout_view(request):
-    # eto zany le logout 
-    return render_page(request, "placeholder", {}, title="Déconnexion")
 
 def car_add(request):
     if request.method == "POST":
-        form = CarForm(request.POST)
+        form = VehiculeForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect("car_list")
-        
     else:
-        form = CarForm()
-
+        form = VehiculeForm()
     return render_page(request, "car_add", {"form": form}, title="Ajouter une voiture")
+
+
+def car_edit(request, pk):
+    car = get_object_or_404(Vehicule, pk=pk)
+    if request.method == "POST":
+        form = VehiculeForm(request.POST, instance=car)
+        if form.is_valid():
+            form.save()
+            return redirect("car_list")
+    else:
+        form = VehiculeForm(instance=car)
+    return render_page(request, "car_edit", {"form": form, "car": car}, title="Modifier une voiture")
+
+
+def car_delete(request, pk):
+    if request.method == "POST":
+        Vehicule.objects.filter(pk=pk).delete()
+    return redirect("car_list")
+
 
 def category_list(request):
     categories = Category.objects.all()
@@ -197,58 +122,122 @@ def category_delete(request, pk):
     return redirect("car_categories")
 
 
-def car_edit(request, pk):
-    car = get_object_or_404(Car, pk=pk)
-    if request.method == "POST":
-        form = CarForm(request.POST, instance=car)
-        if form.is_valid():
-            form.save()
-            return redirect("car_list")
-    else:
-        form = CarForm(instance=car)
+def booking_list(request):
+    query = request.GET.get("q", "").strip()
+    status = request.GET.get("status", "").strip()
 
-    return render_page(
-        request, "car_edit", {"form": form, "car": car},
-        title="Modifier une voiture"
-    )
+    bookings = Reservation.objects.select_related("utilisateur", "vehicule").order_by("-date_creation")
+    if status:
+        bookings = bookings.filter(statut=status)
+    if query:
+        bookings = bookings.filter(
+            Q(vehicule__marque__icontains=query) |
+            Q(vehicule__modele__icontains=query) |
+            Q(utilisateur__username__icontains=query) |
+            Q(utilisateur__first_name__icontains=query) |
+            Q(utilisateur__last_name__icontains=query)
+        )
+
+    paginator = Paginator(bookings, 10)
+    page_obj = paginator.get_page(request.GET.get("page", 1))
+    context = {"bookings": page_obj, "page_obj": page_obj, "query": query}
+    return render_page(request, "booking_list", context, title="Liste des réservations")
 
 
-def car_delete(request, pk):
-    if request.method == "POST":
-        Car.objects.filter(pk=pk).delete()
-    return redirect("car_list")
+def confirmBooking(request):
+    """Valide une réservation en attente et passe le véhicule en statut 'reserve'."""
+    confirmID = request.GET.get("confirm_booking", 0)
+    if confirmID:
+        reservation = Reservation.objects.filter(id=confirmID).select_related("vehicule").first()
+        if reservation and reservation.statut == "en_attente":
+            reservation.statut = "confirmee"
+            reservation.save()
+
+            reservation.vehicule.statut = "reserve"
+            reservation.vehicule.save()
+    return redirect("booking_list")
+
+
+def deleteBooking(request):
+    """Supprime une réservation. Si elle était confirmée, le véhicule redevient disponible."""
+    deleteID = request.GET.get("delete_booking", 0)
+    if deleteID:
+        reservation = Reservation.objects.filter(id=deleteID).select_related("vehicule").first()
+        if reservation:
+            was_confirmed = reservation.statut == "confirmee"
+            vehicule = reservation.vehicule
+            reservation.delete()
+
+            if was_confirmed and vehicule.statut == "reserve":
+                vehicule.statut = "dispo"
+                vehicule.save()
+    return redirect("booking_list")
+
+
+def customer_list(request):
+    query = request.GET.get("q", "").strip()
+    list_type = request.GET.get("list_type", "").strip()
+
+    customers = Customer.objects.select_related("user").all()
+    if list_type == "new":
+        customers = customers.order_by("-created_at")[:5]
+    if query:
+        customers = customers.filter(
+            Q(user__username__icontains=query) |
+            Q(user__first_name__icontains=query) |
+            Q(user__last_name__icontains=query)
+        )
+
+    paginator = Paginator(customers, 10)
+    page_obj = paginator.get_page(request.GET.get("page", 1))
+    context = {"customers": page_obj, "page_obj": page_obj, "query": query}
+    return render_page(request, "customer_list", context, title="Liste des clients")
+
+
+def deleteCustomer(request):
+    deleteID = request.GET.get("delete_customer", 0)
+    if deleteID:
+        Customer.objects.filter(id=deleteID).delete()
+    return redirect("customer_list")
+
+
+def placeholder(request):
+    return render_page(request, "placeholder", {}, title="Page en construction")
+
+
+def logout_view(request):
+    from django.contrib.auth import logout
+    logout(request)
+    return redirect("accueil")
 
 
 def stats_revenue(request):
     period = request.GET.get("period", "90")
-    bookings = Booking.objects.exclude(status="cancelled")
+    bookings = Reservation.objects.exclude(statut="annulee")
 
     if period != "all":
         try:
             days = int(period)
             start = timezone.now().date() - timedelta(days=days)
-            bookings = bookings.filter(start_date__gte=start)
+            bookings = bookings.filter(date_debut__gte=start)
         except ValueError:
             pass
 
-    total_revenue = bookings.aggregate(total=Sum("price"))["total"] or 0
+    total_revenue = sum(b.montant_total for b in bookings)
     total_bookings = bookings.count()
-    avg_booking = bookings.aggregate(avg=Avg("price"))["avg"] or 0
+    avg_booking = total_revenue / total_bookings if total_bookings else 0
 
-    monthly = (
-        bookings
-        .annotate(month=TruncMonth("start_date"))
-        .values("month")
-        .annotate(total=Sum("price"))
-        .order_by("month")
-    )
-    chart_labels = [m["month"].strftime("%b %Y") for m in monthly if m["month"]]
-    chart_values = [float(m["total"]) for m in monthly if m["month"]]
+    monthly_totals = defaultdict(float)
+    for b in bookings:
+        key = b.date_debut.strftime("%b %Y")
+        monthly_totals[key] += b.montant_total
 
-    bookings_list = bookings.select_related("customer__user", "car").order_by("-start_date")
+    chart_labels = list(monthly_totals.keys())
+    chart_values = list(monthly_totals.values())
+
+    bookings_list = bookings.select_related("utilisateur", "vehicule").order_by("-date_debut")
     paginator = Paginator(bookings_list, 15)
-    page_number = request.GET.get("page", 1)
-    page_obj = paginator.get_page(page_number)
+    page_obj = paginator.get_page(request.GET.get("page", 1))
 
     context = {
         "total_revenue": total_revenue,
@@ -266,20 +255,21 @@ def stats_revenue(request):
 def stats_rentals(request):
     customers = (
         Customer.objects
-        .annotate(
-            nb_reservations=Count("booking"),
-            total_spent=Sum("booking__price"),
-        )
+        .annotate(nb_reservations=Count("user__reservations"))
         .filter(nb_reservations__gt=0)
-        .order_by("-nb_reservations", "-total_spent")
+        .order_by("-nb_reservations")
     )
+    customers_data = []
+    for c in customers:
+        reservations = Reservation.objects.filter(utilisateur=c.user)
+        total_spent = sum(r.montant_total for r in reservations)
+        customers_data.append({
+            "full_name": c.full_name,
+            "nb_reservations": c.nb_reservations,
+            "total_spent": total_spent,
+        })
 
-    paginator = Paginator(customers, 15)
-    page_number = request.GET.get("page", 1)
-    page_obj = paginator.get_page(page_number)
-
-    context = {
-        "customers": page_obj,
-        "page_obj": page_obj,
-    }
+    paginator = Paginator(customers_data, 15)
+    page_obj = paginator.get_page(request.GET.get("page", 1))
+    context = {"customers": page_obj, "page_obj": page_obj}
     return render_page(request, "locations", context, title="Clients fidèles")

@@ -1,36 +1,62 @@
 # AutoLoc
 
-AutoLoc est une application Django de location de véhicules. Les visiteurs peuvent parcourir la flotte, créer un compte client et réserver un véhicule. Un espace privé permet à l'administrateur de gérer les véhicules, réservations, clients et statistiques.
+**AutoLoc** est une application web de location de véhicules développée entièrement avec **Django**. Elle permet de découvrir un catalogue de véhicules, de créer un compte client et de réserver un véhicule. Un espace d'administration privé permet de gérer les véhicules, les réservations, les clients et les statistiques.
 
-## Visiter le projet
+## Aperçu du site
 
-Si une version du site est déjà déployée, ouvrez son URL publique dans votre navigateur. Les adresses `127.0.0.1` et `localhost` décrites ci-dessous ne fonctionnent que sur votre propre ordinateur après avoir lancé le serveur local.
+![Capture d'écran complète du site AutoLoc](docs/screenshots/autoloc-preview.webp)
 
-## Lancer le projet en local
+> AutoLoc est présenté ici comme un projet de portfolio. Il n'est pas déployé en ligne : la capture ci-dessus montre le rendu de la version exécutée localement.
+
+## Fonctionnalités
+
+- Présentation et catalogue de véhicules
+- Inscription et authentification des clients
+- Réservation de véhicules
+- Profil client et suivi des réservations
+- Formulaire de contact
+- Dashboard administrateur privé
+- Gestion des véhicules, réservations et clients
+- Statistiques de gestion
+- API JSON du catalogue
+
+## Technologies
+
+- **Python**
+- **Django** — framework web principal, logique serveur et templates
+- HTML, CSS / SCSS
+- JavaScript
+- SQLite pour le développement local
+
+Le projet est construit autour de Django : les vues, les routes, l'authentification, les fonctionnalités métier et le rendu des pages sont gérés par l'application Django.
+
+## Installation et lancement en local
+
+Tu peux cloner le dépôt et lancer AutoLoc sur ton ordinateur pour explorer le site.
 
 ### Prérequis
 
-- Python 3.12 ou plus récent
+- Python **3.12 ou plus récent**
 - Git
-- `pip` (fourni avec Python dans la plupart des installations)
+- pip
 
-### 1. Récupérer le dépôt
+### 1. Cloner le dépôt
 
 ```bash
 git clone https://github.com/XI4M4L1/AutoLoc.git
 cd AutoLoc
 ```
 
-### 2. Créer et activer un environnement Python
+### 2. Créer et activer un environnement virtuel
 
-Linux ou macOS :
+**Linux / macOS**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Windows PowerShell :
+**Windows PowerShell**
 
 ```powershell
 py -m venv .venv
@@ -44,73 +70,77 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 4. Préparer la base de données
+### 4. Préparer la base de données et les véhicules de démonstration
 
 ```bash
 python manage.py migrate
 python manage.py seed_vehicules
 ```
 
-La commande `seed_vehicules` ajoute les véhicules de démonstration. **Elle supprime d'abord les véhicules déjà présents** ; comme les réservations dépendent des véhicules, n'exécutez pas cette commande sur une base contenant des données à conserver.
+La commande `seed_vehicules` ajoute les véhicules de démonstration, mais **supprime d'abord les véhicules existants**. Ne l'exécute pas sur une base contenant des données que tu souhaites conserver.
 
-### 5. Démarrer le serveur
+### 5. Démarrer le serveur Django
 
 ```bash
 python manage.py runserver
 ```
 
-Visitez ensuite **http://127.0.0.1:8000/**.
+Ouvre ensuite cette adresse dans ton navigateur :
 
-Pour arrêter le serveur, utilisez `Ctrl+C` dans le terminal.
+**http://127.0.0.1:8000/**
 
-## Parcours disponibles
+Pour arrêter le serveur, appuie sur `Ctrl+C` dans le terminal.
 
-| Parcours | Adresse locale | Accès |
+## Pages à explorer
+
+Toutes les URL ci-dessous sont locales et fonctionnent après le démarrage du serveur.
+
+| Page | URL locale | Accès |
 | --- | --- | --- |
 | Accueil | [http://127.0.0.1:8000/](http://127.0.0.1:8000/) | Public |
-| Catalogue des véhicules | [http://127.0.0.1:8000/catalogue/](http://127.0.0.1:8000/catalogue/) | Public |
-| Créer un compte client | [http://127.0.0.1:8000/inscription/](http://127.0.0.1:8000/inscription/) | Public, clients uniquement |
-| Connexion client | [http://127.0.0.1:8000/connexion/](http://127.0.0.1:8000/connexion/) | Compte client |
+| Catalogue | [http://127.0.0.1:8000/catalogue/](http://127.0.0.1:8000/catalogue/) | Public |
+| Inscription client | [http://127.0.0.1:8000/inscription/](http://127.0.0.1:8000/inscription/) | Client |
+| Connexion client | [http://127.0.0.1:8000/connexion/](http://127.0.0.1:8000/connexion/) | Client |
 | Profil et réservations | [http://127.0.0.1:8000/profil/](http://127.0.0.1:8000/profil/) | Connexion requise |
 | Contact | [http://127.0.0.1:8000/contact/](http://127.0.0.1:8000/contact/) | Public |
-| Connexion administrateur | [http://127.0.0.1:8000/connexion/admin/](http://127.0.0.1:8000/connexion/admin/) | Administrateur autorisé |
-| Tableau de bord et statistiques | [http://127.0.0.1:8000/dashboard/](http://127.0.0.1:8000/dashboard/) | Administrateur autorisé |
+| Connexion admin | [http://127.0.0.1:8000/connexion/admin/](http://127.0.0.1:8000/connexion/admin/) | Administrateur autorisé |
+| Dashboard | [http://127.0.0.1:8000/dashboard/](http://127.0.0.1:8000/dashboard/) | Administrateur autorisé |
 | Administration Django | [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) | Superutilisateur |
 
-L'inscription publique crée uniquement des comptes clients. Elle ne permet pas de devenir administrateur. Les routes du tableau de bord vérifient les permissions côté serveur ; les utilisateurs non autorisés ne peuvent pas accéder aux statistiques ni aux actions de gestion.
+L'inscription publique crée uniquement des comptes clients. Elle ne donne pas de privilèges administrateur. Les accès au dashboard et aux actions de gestion sont vérifiés côté serveur.
 
-## Créer un compte administrateur local
+## Créer un administrateur local (facultatif)
 
-La base de données fraîchement créée ne contient pas automatiquement de compte administrateur. Pour consulter le dashboard en local, créez un superutilisateur Django :
+Pour tester l'espace administrateur sur ta propre installation, crée un superutilisateur Django :
 
 ```bash
 python manage.py createsuperuser --username admin@example.com --email admin@example.com
 ```
 
-Saisissez le mot de passe demandé dans le terminal. Utilisez la même adresse comme nom d'utilisateur et email : le formulaire de connexion admin authentifie avec l'adresse email. Connectez-vous ensuite sur `/connexion/admin/`. Ne partagez pas ce compte ou son mot de passe et choisissez un mot de passe unique.
+Saisis le mot de passe demandé dans le terminal. Pour le formulaire de connexion administrateur, utilise l'adresse email comme identifiant, puis connecte-toi sur :
+
+**http://127.0.0.1:8000/connexion/admin/**
+
+Ce compte est uniquement destiné à ton environnement local. Ne partage pas tes identifiants.
 
 ## API du catalogue
 
-La liste des véhicules est également disponible au format JSON :
+L'endpoint du catalogue de véhicules au format JSON est disponible localement :
 
 ```text
-/catalogue/api/vehicules/
+http://127.0.0.1:8000/catalogue/api/vehicules/
 ```
 
-## Tests et vérifications
+## Vérifications
 
-Depuis la racine du dépôt, avec l'environnement virtuel activé :
+Depuis la racine du projet, avec l'environnement virtuel activé :
 
 ```bash
 python manage.py check
 python manage.py test
 ```
 
-## Technologies et organisation
-
-- Python et Django
-- SQLite pour le développement local
-- Templates Django, HTML, CSS, SCSS et JavaScript
+## Structure du projet
 
 ```text
 apps/
@@ -123,6 +153,12 @@ manage.py
 requirements.txt
 ```
 
-## Déploiement
+## Statut
 
-La configuration fournie est destinée au développement local, pas à une mise en production telle quelle. Avant de déployer, configurez une clé secrète via une variable d'environnement, désactivez `DEBUG`, définissez `ALLOWED_HOSTS`, utilisez HTTPS et préparez une base de données ainsi que le service des fichiers statiques adaptés à l'hébergeur.
+Projet de portfolio, conçu et exécuté localement. Aucune démo publique en direct n'est actuellement disponible.
+
+## Auteur
+
+**XIAMALI**
+
+- GitHub : [@XI4M4L1](https://github.com/XI4M4L1)

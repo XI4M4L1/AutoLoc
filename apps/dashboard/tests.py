@@ -1,7 +1,8 @@
 from urllib.parse import parse_qs, urlparse
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.core.cache import cache
+from django.test import Client, TestCase
 from django.urls import reverse
 
 
@@ -32,6 +33,7 @@ class DashboardAuthorizationTests(TestCase):
     )
 
     def setUp(self):
+        cache.clear()
         self.user = User.objects.create_user(
             username="client@example.com",
             email="client@example.com",
@@ -88,6 +90,10 @@ class DashboardAuthorizationTests(TestCase):
 
         self.assertFalse(staff_user.is_superuser)
         self.assertEqual(self.client.get(reverse("dashboard")).status_code, 403)
+        self.assertNotEqual(
+            self.client.get(reverse("autoloc_admin:index")).status_code,
+            200,
+        )
 
     def test_dashboard_link_is_shown_to_staff_admin(self):
         self.client.force_login(self.admin)
@@ -102,3 +108,54 @@ class DashboardAuthorizationTests(TestCase):
         response = self.client.get(reverse("dashboard"))
         self.assertEqual(response.status_code, 302)
         self.assertEqual(urlparse(response["Location"]).path, reverse("admin_login"))
+        self.assertNotEqual(
+            self.client.get(reverse("autoloc_admin:index")).status_code,
+            200,
+        )
+
+    def test_superuser_without_staff_flag_is_denied(self):
+        self.admin.is_staff = False
+        self.admin.save(update_fields=["is_staff"])
+        self.client.force_login(self.admin)
+
+        self.assertEqual(self.client.get(reverse("dashboard")).status_code, 403)
+        self.assertNotEqual(self.client.get(reverse("autoloc_admin:index")).status_code, 200)
+
+    def test_only_active_staff_superusers_can_use_django_admin(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("autoloc_admin:index"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("autoloc_admin:login"), response["Location"])
+
+        self.client.force_login(self.admin)
+        self.assertEqual(
+            self.client.get(reverse("autoloc_admin:index")).status_code,
+            200,
+        )
+
+    def test_mutating_dashboard_endpoints_reject_get(self):
+        self.client.force_login(self.admin)
+        get_only_post_routes = (
+            ("logout", {}),
+            ("car_delete", {"pk": 1}),
+            ("category_delete", {"pk": 1}),
+            ("booking_confirm", {}),
+            ("booking_delete", {}),
+            ("customer_delete", {}),
+        )
+
+        for route_name, kwargs in get_only_post_routes:
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name, kwargs=kwargs))
+                self.assertEqual(response.status_code, 405)
+
+    def test_csrf_is_required_for_dashboard_mutations(self):
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.admin)
+
+        response = csrf_client.post(
+            reverse("booking_confirm"),
+            {"confirm_booking": "1"},
+        )
+
+        self.assertEqual(response.status_code, 403)

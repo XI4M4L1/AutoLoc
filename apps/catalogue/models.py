@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 
 
 class Vehicule(models.Model):
@@ -66,6 +67,24 @@ class Reservation(models.Model):
 
     def __str__(self):
         return f"{self.utilisateur} → {self.vehicule} ({self.date_debut} → {self.date_fin})"
+
+    def clean(self):
+        super().clean()
+        if self.date_debut and self.date_fin and self.date_fin <= self.date_debut:
+            raise ValidationError({"date_fin": "La date de fin doit être après la date de début."})
+
+        if self.vehicule_id and self.date_debut and self.date_fin and self.statut in {
+            "en_attente",
+            "confirmee",
+        }:
+            overlaps = type(self).objects.filter(
+                vehicule_id=self.vehicule_id,
+                statut__in=("en_attente", "confirmee"),
+                date_debut__lt=self.date_fin,
+                date_fin__gt=self.date_debut,
+            ).exclude(pk=self.pk).exists()
+            if overlaps:
+                raise ValidationError({"date_debut": "Le véhicule est déjà réservé sur ces dates."})
 
     @property
     def nombre_jours(self):

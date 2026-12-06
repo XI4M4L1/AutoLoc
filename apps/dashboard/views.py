@@ -2,11 +2,14 @@ import json
 from datetime import timedelta
 from collections import defaultdict
 
+from django.contrib import messages
+from django.db import transaction
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Sum, Count, Avg, Q
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .forms import VehiculeForm, CategoryForm
 from .models import Category, Customer
@@ -30,6 +33,7 @@ def render_page(request, page_template, context=None, title="AutoLoc"):
     return response
 
 
+@require_GET
 def dashboard(request):
     total_revenue = sum(r.montant_total for r in Reservation.objects.exclude(statut="annulee"))
     context = {
@@ -55,6 +59,7 @@ def dashboard(request):
     return render_page(request, "dashboard", context, title="Tableau de bord")
 
 
+@require_GET
 def car_list(request):
     query = request.GET.get("q", "").strip()
     cars = Vehicule.objects.all()
@@ -70,6 +75,7 @@ def car_list(request):
     return render_page(request, "car_list", context, title="Liste des voitures")
 
 
+@require_http_methods(["GET", "POST"])
 def car_add(request):
     if request.method == "POST":
         form = VehiculeForm(request.POST)
@@ -81,6 +87,7 @@ def car_add(request):
     return render_page(request, "car_add", {"form": form}, title="Ajouter une voiture")
 
 
+@require_http_methods(["GET", "POST"])
 def car_edit(request, pk):
     car = get_object_or_404(Vehicule, pk=pk)
     if request.method == "POST":
@@ -93,18 +100,20 @@ def car_edit(request, pk):
     return render_page(request, "car_edit", {"form": form, "car": car}, title="Modifier une voiture")
 
 
+@require_POST
 def car_delete(request, pk):
-    if request.method == "POST":
-        Vehicule.objects.filter(pk=pk).delete()
+    Vehicule.objects.filter(pk=pk).delete()
     return redirect("car_list")
 
 
+@require_GET
 def category_list(request):
     categories = Category.objects.all()
     context = {"categories": categories}
     return render_page(request, "category_list", context, title="Catégories")
 
 
+@require_http_methods(["GET", "POST"])
 def category_add(request):
     if request.method == "POST":
         form = CategoryForm(request.POST)
@@ -116,12 +125,13 @@ def category_add(request):
     return render_page(request, "category_add", {"form": form}, title="Ajouter une catégorie")
 
 
+@require_POST
 def category_delete(request, pk):
-    if request.method == "POST":
-        Category.objects.filter(pk=pk).delete()
+    Category.objects.filter(pk=pk).delete()
     return redirect("car_categories")
 
 
+@require_GET
 def booking_list(request):
     query = request.GET.get("q", "").strip()
     status = request.GET.get("status", "").strip()
@@ -144,23 +154,34 @@ def booking_list(request):
     return render_page(request, "booking_list", context, title="Liste des réservations")
 
 
+@require_POST
+@transaction.atomic
 def confirmBooking(request):
     """Valide une réservation en attente et passe le véhicule en statut 'reserve'."""
-    confirmID = request.GET.get("confirm_booking", 0)
+    confirmID = request.POST.get("confirm_booking")
     if confirmID:
         reservation = Reservation.objects.filter(id=confirmID).select_related("vehicule").first()
         if reservation and reservation.statut == "en_attente":
-            reservation.statut = "confirmee"
-            reservation.save()
-
-            reservation.vehicule.statut = "reserve"
-            reservation.vehicule.save()
+            overlaps = Reservation.objects.filter(
+                vehicule=reservation.vehicule,
+                statut="confirmee",
+                date_debut__lt=reservation.date_fin,
+                date_fin__gt=reservation.date_debut,
+            ).exclude(pk=reservation.pk).exists()
+            if overlaps:
+                messages.error(request, "Une autre réservation confirmée chevauche ces dates.")
+            else:
+                reservation.statut = "confirmee"
+                reservation.save(update_fields=["statut"])
+                reservation.vehicule.statut = "reserve"
+                reservation.vehicule.save(update_fields=["statut"])
     return redirect("booking_list")
 
 
+@require_POST
 def deleteBooking(request):
     """Supprime une réservation. Si elle était confirmée, le véhicule redevient disponible."""
-    deleteID = request.GET.get("delete_booking", 0)
+    deleteID = request.POST.get("delete_booking")
     if deleteID:
         reservation = Reservation.objects.filter(id=deleteID).select_related("vehicule").first()
         if reservation:
@@ -174,6 +195,7 @@ def deleteBooking(request):
     return redirect("booking_list")
 
 
+@require_GET
 def customer_list(request):
     query = request.GET.get("q", "").strip()
     list_type = request.GET.get("list_type", "").strip()
@@ -194,23 +216,27 @@ def customer_list(request):
     return render_page(request, "customer_list", context, title="Liste des clients")
 
 
+@require_POST
 def deleteCustomer(request):
-    deleteID = request.GET.get("delete_customer", 0)
+    deleteID = request.POST.get("delete_customer")
     if deleteID:
         Customer.objects.filter(id=deleteID).delete()
     return redirect("customer_list")
 
 
+@require_GET
 def placeholder(request):
     return render_page(request, "placeholder", {}, title="Page en construction")
 
 
+@require_POST
 def logout_view(request):
     from django.contrib.auth import logout
     logout(request)
     return redirect("accueil")
 
 
+@require_GET
 def stats_revenue(request):
     period = request.GET.get("period", "90")
     bookings = Reservation.objects.exclude(statut="annulee")
@@ -252,6 +278,7 @@ def stats_revenue(request):
     return render_page(request, "revenue", context, title="Revenus")
 
 
+@require_GET
 def stats_rentals(request):
     customers = (
         Customer.objects

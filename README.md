@@ -70,16 +70,38 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 4. Préparer la base de données et les véhicules de démonstration
+### 4. Configurer l'environnement local
+
+Django lit les paramètres depuis les variables d'environnement (il ne charge pas automatiquement les fichiers `.env`). Le fichier `.env.example` répertorie les variables attendues. Génère une clé locale aléatoire et configure le mode de développement avant d'exécuter les commandes Django.
+
+**Linux / macOS**
+
+```bash
+export DJANGO_SECRET_KEY="$(python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')"
+export DJANGO_DEBUG=True
+export DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:DJANGO_SECRET_KEY = py -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+$env:DJANGO_DEBUG = "True"
+$env:DJANGO_ALLOWED_HOSTS = "localhost,127.0.0.1"
+```
+
+`DJANGO_SECRET_KEY` est obligatoire. Ne partage jamais sa valeur et n'ajoute pas de fichier `.env` rempli à Git. La valeur de `DJANGO_DEBUG` est `False` par défaut. Les paramètres HTTPS/cookies sécurisés s'activent par défaut hors mode DEBUG ; ne les désactive pas sur un site public. Configure `DJANGO_CSRF_TRUSTED_ORIGINS` seulement avec les origines HTTPS exactes que tu contrôles.
+
+### 5. Préparer la base de données et les véhicules de démonstration
 
 ```bash
 python manage.py migrate
 python manage.py seed_vehicules
 ```
 
-La commande `seed_vehicules` ajoute les véhicules de démonstration, mais **supprime d'abord les véhicules existants**. Ne l'exécute pas sur une base contenant des données que tu souhaites conserver.
+La commande `seed_vehicules` ajoute des véhicules de démonstration, mais **supprime d'abord les véhicules existants**. Ne l'exécute pas sur une base contenant des données que tu souhaites conserver ; cette commande est facultative.
 
-### 5. Démarrer le serveur Django
+### 6. Démarrer le serveur Django
 
 ```bash
 python manage.py runserver
@@ -123,6 +145,8 @@ Saisis le mot de passe demandé dans le terminal. Pour le formulaire de connexio
 
 Ce compte est uniquement destiné à ton environnement local. Ne partage pas tes identifiants.
 
+Le compte doit être créé manuellement avec `createsuperuser` ; le projet ne crée aucun compte ni mot de passe administrateur par défaut.
+
 ## API du catalogue
 
 L'endpoint du catalogue de véhicules au format JSON est disponible localement :
@@ -139,6 +163,15 @@ Depuis la racine du projet, avec l'environnement virtuel activé :
 python manage.py check
 python manage.py test
 ```
+
+## Sécurité et limites
+- **Clé compromise :** une ancienne `SECRET_KEY` a été commitée dans le dépôt public. Considère-la comme compromise et ne la réutilise jamais. La configuration actuelle exige une nouvelle valeur `DJANGO_SECRET_KEY`, générée localement comme indiqué ci-dessus. La suppression d'une clé dans un commit ultérieur ne l'efface pas de l'historique Git ; cet historique n'a pas été réécrit. Si cette clé a servi à une instance accessible, remplace-la immédiatement dans cet environnement et invalide les sessions et jetons signés encore valides.
+- L'administration Django et le dashboard AutoLoc sont limités aux comptes actifs avec `is_staff=True` et `is_superuser=True`. Les actions qui modifient des données utilisent POST et la protection CSRF Django.
+- Les limiteurs de tentatives de connexion et de contact utilisent le cache Django. La configuration par défaut est en mémoire locale, adaptée au développement mono-processus ; un déploiement multi-worker doit configurer un cache partagé pour éviter les contournements entre processus.
+- SQLite et les contrôles d'intervalles de réservation ne constituent pas une garantie contre les courses concurrentes sous forte charge. Une mise en production nécessiterait une base adaptée, des contraintes/verrous transactionnels appropriés, ainsi que des tests de concurrence.
+- HSTS n'est pas activé par défaut : configure-le seulement après avoir vérifié que le domaine et tous les sous-domaines concernés restent accessibles en HTTPS. `python manage.py check --deploy` signale actuellement cette configuration manquante.
+- Ce dépôt ne configure pas à lui seul un serveur de production, un proxy TLS, une politique de sauvegarde, une supervision, ni une protection anti-bot avancée. Avant tout déploiement, configure ces composants, les domaines autorisés, HTTPS et les cookies, puis exécute `python manage.py check --deploy`.
+- N'utilise pas `seed_vehicules` sur une base contenant des données à conserver : cette commande efface les véhicules existants avant de charger ses données de démonstration.
 
 ## Structure du projet
 

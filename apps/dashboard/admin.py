@@ -1,5 +1,5 @@
-from django.contrib import admin
+from config.admin_site import autoloc_admin_site
 from .models import Customer, Category
 
-admin.site.register(Customer)
-admin.site.register(Category)
+autoloc_admin_site.register(Customer)
+autoloc_admin_site.register(Category)

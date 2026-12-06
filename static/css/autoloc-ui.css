@@ -563,6 +563,13 @@ button {
   border: 1px solid var(--al-border);
   color: var(--al-muted);
   font-size: 0.82rem;
+  margin-left: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.page-profile .profil-header form {
+  margin-left: auto;
 }
 
 .page-profile .btn-logout:hover {
@@ -1461,6 +1468,10 @@ html {
   justify-self: end;
   align-items: center;
   gap: 1rem;
+}
+
+.site-header .auth-buttons form {
+  margin: 0;
 }
 
 .site-header .nav-btn {

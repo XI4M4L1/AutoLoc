@@ -18,7 +18,10 @@
             {% if request.user.is_active and request.user.is_staff and request.user.is_superuser %}
                 <a class="nav-btn nav-btn-ghost" href="{% url 'dashboard' %}">Dashboard</a>
             {% endif %}
-            <a class="nav-btn nav-btn-primary" href="{% url 'deconnexion' %}">Déconnexion</a>
+            <form action="{% url 'deconnexion' %}" method="post">
+                {% csrf_token %}
+                <button class="nav-btn nav-btn-primary" type="submit">Déconnexion</button>
+            </form>
         </div>
     {% else %}
         <div class="auth-buttons">

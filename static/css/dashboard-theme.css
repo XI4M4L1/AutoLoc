@@ -675,6 +675,17 @@ body {
   color: #a7aaa2;
 }
 
+.sidebar__user form {
+  margin: 0;
+}
+
+.sidebar__user-toggle {
+  padding: 0.3rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .main {
   min-width: 0;
   background: transparent;

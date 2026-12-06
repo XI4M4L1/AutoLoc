@@ -38,9 +38,10 @@
               <!-- <button class="row-actions__btn" aria-label="Modifier">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button> -->
-              <form action="{% url 'customer_delete'%}?delete_customer={{ customer.id }}" method="post"
+              <form action="{% url 'customer_delete' %}" method="post"
                 onsubmit="return confirm('Supprimer ce client ?');" style="display:inline;">
                 {% csrf_token %}
+                <input type="hidden" name="delete_customer" value="{{ customer.id }}">
 
                 <button type="submit" class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
 

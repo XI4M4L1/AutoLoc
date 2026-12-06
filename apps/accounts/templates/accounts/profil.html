@@ -28,7 +28,10 @@
                 <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
                 <p>{{ request.user.email }}</p>
             </div>
-            <a href="{% url 'deconnexion' %}" class="btn-logout">Déconnexion</a>
+            <form action="{% url 'deconnexion' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Déconnexion</button>
+            </form>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Sections du profil">

@@ -50,9 +50,10 @@
           <td>
             <div class="row-actions">
             {% if booking.statut == "en_attente" %}
-            <form action="{% url 'booking_confirm' %}?confirm_booking={{ booking.id }}" method="post"
+            <form action="{% url 'booking_confirm' %}" method="post"
               onsubmit="return confirm('Confirmer cette réservation ? La voiture passera en statut Réservée.');" style="display:inline;">
               {% csrf_token %}
+              <input type="hidden" name="confirm_booking" value="{{ booking.id }}">
               <button type="submit" class="row-actions__btn row-actions__btn--confirm" aria-label="Valider">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M5 13l4 4L19 7" />
@@ -61,9 +62,10 @@
             </form>
             {% endif %}
 
-            <form action="{% url 'booking_delete'%}?delete_booking={{ booking.id }}" method="post"
+            <form action="{% url 'booking_delete' %}" method="post"
               onsubmit="return confirm('Supprimer cette réservation ?');" style="display:inline;">
               {% csrf_token %}
+              <input type="hidden" name="delete_booking" value="{{ booking.id }}">
               <button type="submit" class="row-actions__btn row-actions__btn--danger" aria-label="Supprimer">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" />

@@ -5,10 +5,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
   <title id="pageTitle">{% block title %}Tableau de bord{% endblock %} · AutoLoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard-theme.css' %}">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js" defer></script>
   {% block extra_css %}{% endblock %}
 </head>
@@ -126,8 +128,7 @@
       <div class="sidebar__footer">
         <div class="sidebar__user">
           <div class="sidebar__user-info">
-            <img class="sidebar__user-avatar"
-              src="{{ user.profile.avatar_url|default:'https://i.pravatar.cc/72?img=12' }}" alt="">
+            <span class="sidebar__user-avatar" aria-hidden="true">{{ user.get_full_name|default:"A"|first|upper }}</span>
             <div>
               <p class="sidebar__user-name">{{ user.get_full_name|default:"Admin" }}</p>
               <p class="sidebar__user-role">{{ user.role|default:"Administrateur" }}</p>
@@ -147,7 +148,7 @@
     <div class="main">
       <header class="topbar">
         <div class="topbar__left">
-          <button class="topbar__menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+          <button class="topbar__menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 6h18M3 12h18M3 18h18" />
             </svg>

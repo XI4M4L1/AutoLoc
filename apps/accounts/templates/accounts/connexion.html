@@ -5,43 +5,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+    <link rel="stylesheet" href="{% static 'css/autoloc-ui.css' %}">
+    <script src="{% static 'js/site.js' %}" defer></script>
     <title>Connexion</title>
 </head>
-<body>
+<body class="page-auth page-login">
 {% include 'partials/header.html' %}
 
 <div class="container">
 
     <div class="left">
-        <img src="{% static 'image_catalogue/amarok.jpg' %}" alt="">
+        <img src="{% static 'image_catalogue/amarok.jpg' %}" alt="Volkswagen Amarok sur une piste">
+        <div class="auth-image-caption">
+            <span>AutoLoc — Madagascar</span>
+            <p>Un nouveau trajet<br>commence ici.</p>
+        </div>
     </div>
 
     <div class="right">
-
+        <p class="auth-kicker">Espace client</p>
         <h1>Connexion</h1>
+        <p class="auth-lede">Retrouvez vos informations et vos réservations.</p>
 
-        <form method="post">
+        <form class="auth-form" method="post">
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
 
+            <label for="login-email">Adresse email</label>
             <input type="email"
+                id="login-email"
                 name="email"
-                placeholder="Adresse email">
+                placeholder="nom@exemple.com"
+                autocomplete="email"
+                required>
 
+            <label for="login-password">Mot de passe</label>
             <input type="password"
+                id="login-password"
                 name="mdp"
-                placeholder="Mot de passe">
+                autocomplete="current-password"
+                required>
 
             <button type="submit">
                 Se connecter
             </button>
-
             <p>
-                Pas encore de compte ?
-                <a href="{% url 'inscription' %}">
-                    S'inscrire
-                </a>
+                Nouveau chez AutoLoc ?
+                <a href="{% url 'inscription' %}">Créer un compte client</a>
             </p>
-
         </form>
 
     </div>

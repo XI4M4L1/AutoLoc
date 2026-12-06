@@ -1,10 +1,12 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/catalogue.css' %}">
+    <link rel="stylesheet" href="{% static 'css/autoloc-ui.css' %}">
+    <script src="{% static 'js/site.js' %}" defer></script>
     <script>
       window.CATALOGUE_IMAGE_BASE = "{% static 'image_catalogue/' %}";
       window.CONNEXION_URL = "{% url 'connexion' %}";
@@ -13,17 +15,23 @@
     <script src="{% static 'js/catalogue.js' %}" defer></script>
     <title>Catalogue</title>
 </head>
-<body>
+<body class="page-catalogue">
     {% include 'partials/header.html' %}
 
+  <section class="catalogue-intro" aria-labelledby="catalogue-title">
+    <p class="catalogue-kicker">La flotte AutoLoc <span>—</span> Antananarivo</p>
+    <h1 id="catalogue-title">Votre prochaine route<br><em>commence ici.</em></h1>
+    <p class="catalogue-intro-copy">Des citadines aux 4x4, parcourez les véhicules disponibles et choisissez celui qui vous accompagnera.</p>
+  </section>
+
 	<div class="nav-wrap">
-    <nav class="nav-pill" id="nav">
+    <nav class="nav-pill" id="nav" aria-label="Catégories de véhicules">
       <div class="nav-indicator" id="navIndicator"></div>
-      <button class="nav-item" data-target="citadine">Citadine</button>
-      <button class="nav-item" data-target="berline">Berline</button>
-      <button class="nav-item" data-target="suv">4x4</button>
-      <button class="nav-item" data-target="sportive">Sportive</button>
-      <button class="nav-item" data-target="utilitaire">Utilitaire</button>
+      <button class="nav-item" type="button" aria-pressed="false" data-target="citadine">Citadine</button>
+      <button class="nav-item" type="button" aria-pressed="false" data-target="berline">Berline</button>
+      <button class="nav-item" type="button" aria-pressed="false" data-target="suv">4x4</button>
+      <button class="nav-item" type="button" aria-pressed="false" data-target="sportive">Sportive</button>
+      <button class="nav-item" type="button" aria-pressed="false" data-target="utilitaire">Utilitaire</button>
     </nav>
   </div>
 
@@ -34,7 +42,7 @@
         <h2>Citadines</h2>
         <p class="desc">Compactes, économiques, parfaites pour la ville.</p>
       </div>
-      <div class="vehicle-grid" id="citadineGrid"></div>
+      <div class="vehicle-grid" id="citadineGrid" aria-live="polite" aria-busy="true"><p class="catalogue-loading">Chargement du catalogue…</p></div>
     </section>
 
     <section id="berline">
@@ -43,7 +51,7 @@
         <h2>Berlines</h2>
         <p class="desc">Confort et espace pour les longs trajets.</p>
       </div>
-      <div class="vehicle-grid" id="berlineGrid"></div>
+      <div class="vehicle-grid" id="berlineGrid" aria-live="polite" aria-busy="true"><p class="catalogue-loading">Chargement du catalogue…</p></div>
     </section>
 
     <section id="suv">
@@ -52,7 +60,7 @@
         <h2>4x4</h2>
         <p class="desc">Polyvalents, familiaux, à l'aise partout.</p>
       </div>
-      <div class="vehicle-grid" id="suvGrid"></div>
+      <div class="vehicle-grid" id="suvGrid" aria-live="polite" aria-busy="true"><p class="catalogue-loading">Chargement du catalogue…</p></div>
     </section>
 
     <section id="sportive">
@@ -61,7 +69,7 @@
         <h2>Sportives</h2>
         <p class="desc">Pour les envies de sensations fortes.</p>
       </div>
-      <div class="vehicle-grid" id="sportiveGrid"></div>
+      <div class="vehicle-grid" id="sportiveGrid" aria-live="polite" aria-busy="true"><p class="catalogue-loading">Chargement du catalogue…</p></div>
     </section>
 
     <section id="utilitaire">
@@ -70,26 +78,26 @@
         <h2>Utilitaires</h2>
         <p class="desc">Pour déménager ou transporter en groupe.</p>
       </div>
-      <div class="vehicle-grid" id="utilitaireGrid"></div>
+      <div class="vehicle-grid" id="utilitaireGrid" aria-live="polite" aria-busy="true"><p class="catalogue-loading">Chargement du catalogue…</p></div>
     </section>
   </main>
 
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal">
-      <button class="modal-close" id="modalClose">✕</button>
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true" inert>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fermer les détails">✕</button>
       <div class="modal-visual">
         <img id="modalPhoto" src="" alt="">
       </div>
       <div class="modal-content">
         <h3 id="modalName"></h3>
         <div class="spec-list" id="specList"></div>
-        <button class="btn btn-primary" id="modalReserve" style="width:100%">Réserver</button>
+        <button type="button" class="btn btn-primary" id="modalReserve" style="width:100%">Réserver</button>
       </div>
     </div>
   </div>
-  <div class="modal-overlay" id="reserveModalOverlay">
-    <div class="modal" id="reserveModal" style="grid-template-columns:1fr;">
-        <button class="modal-close" id="reserveModalClose">✕</button>
+  <div class="modal-overlay" id="reserveModalOverlay" aria-hidden="true" inert>
+    <div class="modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveVehicleName" style="grid-template-columns:1fr;">
+          <button class="modal-close" id="reserveModalClose" type="button" aria-label="Fermer la réservation">✕</button>
         <div class="modal-content">
             <h3 id="reserveVehicleName"></h3>
             <form id="reserveForm">
@@ -99,7 +107,7 @@
                 <label for="date_fin">Date de fin :</label>
                 <input type="date" id="date_fin" name="date_fin" required>
                 <p id="reserveEstimation"></p>
-                <p id="reserveError" style="color:#D64545;"></p>
+                <p id="reserveError" role="alert" style="color:#D64545;"></p>
                 <button type="submit" class="btn btn-primary" style="width:100%">Confirmer la réservation</button>
              </form>
          </div>

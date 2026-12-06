@@ -33,3 +33,6 @@ Thumbs.db
 htmlcov/
 
 db.sqlite3
+skills-lock.json
+.github/
+.agents/

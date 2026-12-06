@@ -53,7 +53,7 @@
             <form action="{% url 'booking_confirm' %}?confirm_booking={{ booking.id }}" method="post"
               onsubmit="return confirm('Confirmer cette réservation ? La voiture passera en statut Réservée.');" style="display:inline;">
               {% csrf_token %}
-              <button type="submit" class="row-actions__btn" aria-label="Valider" style="color:#17803d;">
+              <button type="submit" class="row-actions__btn row-actions__btn--confirm" aria-label="Valider">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M5 13l4 4L19 7" />
                 </svg>

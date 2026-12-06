@@ -6,38 +6,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/contact.css' %}">
     <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+    <link rel="stylesheet" href="{% static 'css/autoloc-ui.css' %}">
+    <script src="{% static 'js/site.js' %}" defer></script>
     <title>Contacts</title>
 </head>
-<body>
+<body class="page-contact">
 {% include 'partials/header.html' %}
 
-    <h1 class="title">Contacts</h1>
+    <main class="contact-layout">
+        <section class="contact-intro">
+            <p class="contact-kicker">AutoLoc — Antananarivo</p>
+            <h1 class="title">Parlons de<br>votre route.</h1>
+            <p>Une question sur la flotte ou votre réservation ? Écrivez-nous, notre équipe vous répondra.</p>
+            <address>
+                <a href="mailto:autolocmada@gmail.com">autolocmada@gmail.com</a>
+                <span>Antananarivo — Antsobolo</span>
+                <span>+261 34 00 000 00</span>
+            </address>
+        </section>
 
-    <div class="contact">
-        <form action="" method="post">
-            {% csrf_token %}
+        <div class="contact">
+            <form action="" method="post">
+                {% csrf_token %}
 
-            <label for="email">Email :</label>
-            <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="Votre email ..."
-            >
+                <label for="email">Votre adresse email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="nom@exemple.com"
+                    autocomplete="email"
+                >
 
-            <label for="msg">Votre message :</label>
-            <textarea
-                name="msg"
-                id="msg"
-                placeholder="Votre message ..."
-            ></textarea>
+                <label for="msg">Votre message</label>
+                <textarea
+                    name="msg"
+                    id="msg"
+                    placeholder="Comment pouvons-nous vous aider ?"
+                ></textarea>
 
-            <button id="btn" type="submit">
-                Envoyer
-            </button>
+                <button id="btn" type="submit">
+                    Envoyer le message <span aria-hidden="true">↗</span>
+                </button>
 
-        </form>
-    </div>
+            </form>
+        </div>
+    </main>
 
 {% if messages %}
 <ul class="messages">

@@ -1,39 +1,49 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib import messages
+from django.urls import reverse
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 from .models import Message
+from apps.dashboard.decorators import is_authorized_admin
 from apps.dashboard.models import Customer
 
 
-
 def inscription(request):
-    if request.method == 'POST':
-        nom = request.POST.get('nom')
-        prenom = request.POST.get('prenom')
-        email = request.POST.get('email')
-        mdp = request.POST.get('mdp')
+    if request.user.is_authenticated:
+        return redirect("profil")
 
-        if not all([nom, prenom, email, mdp]):
+    if request.method == "POST":
+        nom = request.POST.get("nom", "").strip()
+        prenom = request.POST.get("prenom", "").strip()
+        email = request.POST.get("email", "").strip().lower()
+        password = request.POST.get("mdp", "")
+
+        if not all([nom, prenom, email, password]):
             messages.error(request, "Tous les champs sont obligatoires.")
-            return render(request, 'accounts/inscription.html')
+        else:
+            try:
+                validate_email(email)
+            except ValidationError:
+                messages.error(request, "Veuillez saisir une adresse email valide.")
+            else:
+                if User.objects.filter(email__iexact=email).exists():
+                    messages.error(request, "Un compte existe déjà avec cet email.")
+                else:
+                    user = User.objects.create_user(
+                        username=email,
+                        email=email,
+                        password=password,
+                        first_name=prenom,
+                        last_name=nom,
+                    )
+                    Customer.objects.create(user=user)
+                    messages.success(request, "Compte créé. Vous pouvez maintenant vous connecter.")
+                    return redirect("connexion")
 
-        if User.objects.filter(email=email).exists():
-            messages.error(request, "Un compte existe déjà avec cet email.")
-            return render(request, 'accounts/inscription.html')
-
-        user = User.objects.create_user(
-            username=email,
-            email=email,
-            password=mdp,
-            first_name=prenom,
-            last_name=nom,
-        )
-        Customer.objects.create(user=user)
-        messages.success(request, "Compte créé avec succès, vous pouvez vous connecter.")
-        return redirect('connexion')
-
-    return render(request, 'accounts/inscription.html')
+    return render(request, "accounts/inscription.html")
 
 
 def connexion(request):
@@ -44,12 +54,57 @@ def connexion(request):
         user = authenticate(request, username=email, password=mdp)
         if user is not None:
             login(request, user)
-            return redirect('/')  # à remplacer par la vraie page d'accueil plus tard
+            next_url = request.POST.get('next', '')
+            if (
+                user.is_active
+                and user.is_staff
+                and next_url
+                and url_has_allowed_host_and_scheme(
+                    next_url,
+                    allowed_hosts={request.get_host()},
+                    require_https=request.is_secure(),
+                )
+            ):
+                return redirect(next_url)
+            if (
+                next_url
+                and url_has_allowed_host_and_scheme(
+                    next_url,
+                    allowed_hosts={request.get_host()},
+                    require_https=request.is_secure(),
+                )
+                and not next_url.startswith('/dashboard/')
+            ):
+                return redirect(next_url)
+            return redirect('accueil')
         else:
             messages.error(request, "Email ou mot de passe incorrect.")
             return render(request, 'accounts/connexion.html')
 
     return render(request, 'accounts/connexion.html')
+
+
+def admin_connexion(request):
+    next_url = request.POST.get("next") or request.GET.get("next", "")
+    dashboard_url = reverse("dashboard")
+    if not next_url.startswith(dashboard_url):
+        next_url = dashboard_url
+
+    if request.user.is_authenticated:
+        if is_authorized_admin(request.user):
+            return redirect(next_url)
+        return redirect("accueil")
+
+    if request.method == "POST":
+        email = request.POST.get("email")
+        password = request.POST.get("mdp")
+        user = authenticate(request, username=email, password=password)
+        if user is not None and is_authorized_admin(user):
+            login(request, user)
+            return redirect(next_url)
+        messages.error(request, "Identifiants administrateur incorrects.")
+
+    return render(request, "accounts/admin_connexion.html", {"next_url": next_url})
 
 
 def contact(request):

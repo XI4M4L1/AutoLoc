@@ -1,198 +1,189 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/acceuil.css' %}">
-    <title>Autoloc</title>
+    <meta name="theme-color" content="#efeee8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/autoloc-ui.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="{% static 'js/site.js' %}" defer></script>
+    <title>AutoLoc — La route, à votre manière</title>
 </head>
 
-<body>
+<body class="page-home">
     {% include 'partials/header.html' %}
 
-    <section id="acceuil">
-        <div class="contenu">
-            <h2>Bienvenue sur Auto<span>loc</span></h2>
-            <p>Votre prochaine aventure démarre avec nous,roulez avec style, voyagez avec confiance</p>
-            <a href="{% url 'catalogue' %}"><button id="btn">Voir le catalogue</button></a>
-        </div>
-    </section>
+    <main class="home-editorial">
+        <section id="acceuil" class="home-hero" aria-labelledby="home-title">
+            <div class="home-hero-media">
+                <img src="{% static 'image/ChatGPT Image Jun 26, 2026, 10_35_49 AM.png' %}" alt="Toyota Hilux, véhicule de la flotte AutoLoc" fetchpriority="high">
+            </div>
+            <div class="home-hero-copy">
+                <p class="home-kicker"><span></span> Location automobile · Antananarivo</p>
+                <h1 id="home-title">La route,<br>à votre <em>manière.</em></h1>
+                <p class="home-hero-intro">Une voiture pour le quotidien, les grands départs et tout ce qui se trouve entre les deux.</p>
+                <div class="home-hero-actions">
+                    <a class="home-button" href="{% url 'catalogue' %}">Découvrir la flotte <span aria-hidden="true">↗</span></a>
+                    <a class="home-text-link" href="#apropos">Notre approche</a>
+                </div>
+            </div>
+            <p class="home-image-note">Toyota Hilux <span>—</span> prêt pour la route</p>
+            <a class="home-scroll-cue" href="#vam" aria-label="Découvrir les véhicules">Défiler <span aria-hidden="true"></span></a>
+        </section>
 
-    <section id="vam">
-        <h2>Quelques voitures de notre entreprise</h2>
-        <div class="contenu1">
-            <div class="box1">
-                <img src="{% static 'image/toyotahilux.jpg' %}" alt="">
-                <h3>Toyota Hilux</h3>
-                <p>Une voiture fiable, polyvalente et performante</p>
-                <a href="{% url 'catalogue' %}"><button id="btn2">Voir plus</button></a>
+        <section id="vam" class="home-fleet section-shell" aria-labelledby="fleet-title">
+            <div class="section-intro">
+                <p class="section-label">La sélection AutoLoc</p>
+                <h2 id="fleet-title">La bonne voiture.<br><span>Le bon itinéraire.</span></h2>
+                <p class="section-description">Du centre-ville aux routes qui s'éloignent, choisissez le véhicule qui suit votre rythme.</p>
             </div>
-            <div class="box1">
-                <img src="{% static 'image/raptor.jpeg' %}" alt="">
-                <h3>Ford Raptor</h3>
-                <p>Moteur puissant et design agressif.</p>
-                <a href="{% url 'catalogue' %}"><button id="btn2">Voir plus</button></a>
+            <div class="fleet-spread">
+                <article class="fleet-feature fleet-feature-primary">
+                    <a href="{% url 'catalogue' %}" aria-label="Découvrir le Toyota Hilux dans le catalogue">
+                        <figure>
+                            <img src="{% static 'image/toyotahilux.jpg' %}" alt="Toyota Hilux de la flotte AutoLoc" loading="lazy">
+                            <span class="fleet-image-index">A — 01</span>
+                        </figure>
+                        <div class="fleet-feature-caption">
+                            <div><p>Force tranquille</p><h3>Toyota Hilux</h3></div>
+                            <span class="fleet-link-mark" aria-hidden="true">↗</span>
+                        </div>
+                    </a>
+                </article>
+                <article class="fleet-feature fleet-feature-secondary">
+                    <a href="{% url 'catalogue' %}" aria-label="Découvrir le Ford Raptor dans le catalogue">
+                        <figure>
+                            <img src="{% static 'image/raptor.jpeg' %}" alt="Ford Raptor de la flotte AutoLoc" loading="lazy">
+                            <span class="fleet-image-index">A — 02</span>
+                        </figure>
+                        <div class="fleet-feature-caption">
+                            <div><p>Esprit d'exploration</p><h3>Ford Raptor</h3></div>
+                            <span class="fleet-link-mark" aria-hidden="true">↗</span>
+                        </div>
+                    </a>
+                </article>
             </div>
-        </div>
-    </section>
+            <a class="section-link" href="{% url 'catalogue' %}">Voir toute la flotte <span aria-hidden="true">↗</span></a>
+        </section>
 
-    <section id="apropos">
-        <div class="apropos-card">
-            <h2>À propos de <span>nous</span></h2>
-            <div class="contenu2">
-                <div class="box2">
-                    <h3>Notre mission</h3>
-                    <p>Notre mission est de fournir des services de location de voitures fiables et abordables à nos
-                        clients. Nous nous engageons à offrir une expérience de location de voitures exceptionnelle, en
-                        mettant l'accent sur la satisfaction du client et la qualité du service.</p>
-                </div>
-                <div class="box2">
-                    <h3>Notre vision</h3>
-                    <p>Notre vision est de devenir le leader du marché de la location de voitures en offrant des services
-                        innovants et personnalisés à nos clients. Nous voulons être reconnus pour notre engagement envers la
-                        qualité, la fiabilité et l'excellence du service.</p>
+        <section id="apropos" class="home-manifesto" aria-labelledby="approach-title">
+            <div class="manifesto-index"><span>AutoLoc</span><span>Notre approche</span></div>
+            <div class="manifesto-copy">
+                <h2 id="approach-title">Le voyage commence<br>bien avant le départ.</h2>
+                <div class="manifesto-columns">
+                    <div>
+                        <h3>Notre mission</h3>
+                        <p>Rendre la location plus simple et plus fiable, avec des véhicules adaptés à vos besoins et un service attentif à chaque étape.</p>
+                    </div>
+                    <div>
+                        <h3>Notre vision</h3>
+                        <p>Faire grandir une mobilité locale de confiance, en proposant une flotte variée et une expérience pensée autour de chaque trajet.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="histoire">
-        <h2>Notre <span>histoire</span></h2>
-        <p>Notre premier bureau a été ouvert 10 ans plus tôt, marquant le début de notre aventure dans le secteur de la
-            location de voitures.Depuis lors, nous avons continué à croître et à améliorer notre service.</p>
-        <div class="contenu3">
-            <div class="box3">
-                <img src="{% static 'image/sary1.webp' %}" alt="">
-                <div class="txt">
-                    <h3>2016</h3>
-                    <div class="tsipika"></div>
-                    <p>Notre dirigeant a eu l'idée de créer une entreprise de location de voitures.Nous avons débuté
-                        juste avec 2 voitures.</p>
-                </div>
+        <section id="histoire" class="home-history section-shell" aria-labelledby="history-title">
+            <div class="history-heading">
+                <p class="section-label">Au fil des routes</p>
+                <h2 id="history-title">Une histoire<br>qui <em>avance.</em></h2>
+                <p class="section-description">D'une idée née en 2016 à une flotte qui continue de s'élargir.</p>
             </div>
-            <div class="box31">
-                <img src="{% static 'image/sary2.webp' %}" alt="">
-                <div class="txt">
-                    <h3>2018</h3>
-                    <div class="tsipika"></div>
-                    <p>Nous avons ajouté plusieurs véhicules à notre flotte.Les clients ont réagi favorablement à notre
-                        service.</p>
-                </div>
+            <div class="history-timeline">
+                <article class="history-entry">
+                    <span class="history-year">2016</span>
+                    <div><h3>Le premier départ</h3><p>Deux voitures, une idée et l'envie de proposer un service de location fiable.</p></div>
+                </article>
+                <article class="history-entry">
+                    <span class="history-year">2018</span>
+                    <div><h3>Une flotte qui grandit</h3><p>De nouveaux véhicules rejoignent l'aventure et les premiers clients nous font confiance.</p></div>
+                </article>
+                <article class="history-entry">
+                    <span class="history-year">2021</span>
+                    <div><h3>Un ancrage à Antananarivo</h3><p>Ouverture de notre premier bureau, et une nouvelle étape pour AutoLoc.</p></div>
+                </article>
+                <article class="history-entry">
+                    <span class="history-year">2023</span>
+                    <div><h3>De nouveaux horizons</h3><p>Le réseau et les modèles s'élargissent pour répondre à des besoins toujours plus variés.</p></div>
+                </article>
             </div>
-            <div class="box32">
-                <img src="{% static 'image/sary3.webp' %}" alt="">
-                <div class="txt">
-                    <h3>2021</h3>
-                    <div class="tsipika"></div>
-                    <p>Nous avons ouvert notre premier bureau à Antananarivo. Et depuis , nous continuons à croître et à
-                        améliorer notre service.</p>
-                </div>
-            </div>
-            <div class="box33">
-                <img src="{% static 'image/sary4.webp' %}" alt="">
-                <div class="txt">
-                    <h3>2023</h3>
-                    <div class="tsipika"></div>
-                    <p>Nous avons continué à élargir notre réseau et à améliorer notre offre de service. Et nous avons
-                        également commencé à introduire de nouveaux modèles pour répondre aux besoins changeants des
-                        clients.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="offre">
-        <h4>__ Meilleurs offres</h4>
-        <h2>Véhicles du mois</h2>
-        <p>Contactez nous immédiatemment et reçevez une offre spéciale. Une remise de 10% pour résèrver une des voiture
-            du mois à tout moment</p>
-        <div class="contenu4">
-            <div class="box4">
-                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
-                    <img src="{% static 'image/fort.jpg' %}" alt="">
+        <section id="offre" class="home-spotlight" aria-labelledby="spotlight-title">
+            <div class="spotlight-heading">
+                <div><p class="section-label">À découvrir</p><h2 id="spotlight-title">Quelques façons<br>de prendre la route.</h2></div>
+                <p>Parcourez la flotte et trouvez le véhicule qui convient à votre prochain trajet.</p>
+            </div>
+            <div class="spotlight-grid">
+                <a class="spotlight-item" href="{% url 'catalogue' %}">
+                    <figure><img src="{% static 'image/fort.jpg' %}" alt="Toyota Fortuner" loading="lazy"></figure>
+                    <span class="spotlight-meta">01 <span>—</span> Polyvalence</span>
                     <h3>Toyota Fortuner</h3>
-                    <p>Une voiture puissante ,élégante et pratique</p>
+                    <span class="spotlight-arrow" aria-hidden="true">↗</span>
                 </a>
-            </div>
-            <div class="box4">
-                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
-                    <img src="{% static 'image/landcruise.jpg' %}" alt="">
+                <a class="spotlight-item" href="{% url 'catalogue' %}">
+                    <figure><img src="{% static 'image/landcruise.jpg' %}" alt="Toyota Land Cruiser" loading="lazy"></figure>
+                    <span class="spotlight-meta">02 <span>—</span> Longue distance</span>
                     <h3>Toyota Land Cruiser</h3>
-                    <p>Une voiture polyvalente sur tout type de route</p>
+                    <span class="spotlight-arrow" aria-hidden="true">↗</span>
                 </a>
-            </div>
-            <div class="box4">
-                <a href="{% url 'catalogue' %}" style="text-decoration:none; color:inherit;">
-                    <img src="{% static 'image/mono.jpg' %}" alt="">
+                <a class="spotlight-item" href="{% url 'catalogue' %}">
+                    <figure><img src="{% static 'image/mono.jpg' %}" alt="Monospace familial" loading="lazy"></figure>
+                    <span class="spotlight-meta">03 <span>—</span> En famille</span>
                     <h3>Monospace</h3>
-                    <p>Une voiture familiale, confortable et bien sécurisée pour les enfants.Très pratique pour les sorties
-                        familiales</p>
+                    <span class="spotlight-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="feedback">
-        <h4>__Feedback</h4>
-        <h2>Avis de nos clients</h2>
-        <p>Tous les jours plusieurs personnes louent des voitures pour aller travailler ou pour voyager ou simplement
-            pour sortir avec des amis</p>
-        <div class="contenu5">
-            <div class="box5">
-                <img src="{% static 'image/homme.jpeg' %}" alt="">
-                <p>"Service impeccable ! La réservation était simple, la voiture était propre et en excellent état.
-                    L'équipe a été très accueillante et professionnelle. Je recommande vivement cette agence."</p>
-                <h3>Robert Gonzales</h3>
+        <section id="feedback" class="home-testimonials section-shell" aria-labelledby="testimonials-title">
+            <div class="testimonial-heading">
+                <p class="section-label">Paroles de voyageurs</p>
+                <h2 id="testimonials-title">La confiance<br>se partage.</h2>
+                <p>Les expériences de celles et ceux qui ont déjà pris la route avec nous.</p>
             </div>
-            <div class="box5">
-                <img src="{% static 'image/femme.jpeg' %}" alt="">
-                <p>"J'ai loué une voiture pour un week-end et tout s'est parfaitement déroulé. Les tarifs sont
-                    transparents, sans frais cachés, et le véhicule était confortable. Je reviendrai sans hésiter."</p>
-                <h3>Melanie Walker</h3>
+            <div class="testimonial-list">
+                <figure class="testimonial">
+                    <blockquote>« Service impeccable ! La réservation était simple, la voiture était propre et en excellent état. L'équipe a été très accueillante et professionnelle. Je recommande vivement cette agence. »</blockquote>
+                    <figcaption>Robert Gonzales</figcaption>
+                </figure>
+                <figure class="testimonial">
+                    <blockquote>« J'ai loué une voiture pour un week-end et tout s'est parfaitement déroulé. Les tarifs sont transparents, sans frais cachés, et le véhicule était confortable. Je reviendrai sans hésiter. »</blockquote>
+                    <figcaption>Melanie Walker</figcaption>
+                </figure>
+                <figure class="testimonial">
+                    <blockquote>« Une excellente expérience du début à la fin. La prise en charge a été rapide, la voiture était comme neuve et le retour s'est fait en quelques minutes. »</blockquote>
+                    <figcaption>Adam West Jr</figcaption>
+                </figure>
             </div>
-            <div class="box5">
-                <img src="{% static 'image/homme2.jpeg' %}" alt="">
-                <p>"Une excellente expérience du début à la fin. La prise en charge a été rapide, la voiture était comme
-                    neuve et le retour s'est fait en quelques minutes. Un service de qualité que je recommande à tous."
-                </p>
-                <h3>Adam West Jr</h3>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer>
-        <div class="footbe">
-            <div class="foot1">
-                <h2>Auto<span>loc</span></h2>
-                <p>Votre meilleur service de location de voiture</p>
-                <a href="{% url 'contact' %}"><button>Nous contacter</button></a>
+    <footer class="home-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="{% url 'accueil' %}" class="footer-wordmark">AutoLoc<span>.</span></a>
+                <p>La route, à votre manière.</p>
+                <a href="{% url 'contact' %}" class="footer-contact-link">Parlons de votre prochain trajet <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="foot2">
-                <h2>Contacts</h2>
-                <ul>
-                    <li>Position : Antananarivo - Antsobolo</li>
-                    <li>Téléphone : +261 34 00 000 00</li>
-                    <li>Email : autolocmada@gmail.com</li>
-                    <li>Facebook : www/autoloc/facebook.com</li>
-                    <li>Instagram : Autoloc_mada</li>
-                </ul>
+            <div class="footer-column">
+                <h2>Nous trouver</h2>
+                <p>Antananarivo — Antsobolo</p>
+                <p>+261 34 00 000 00</p>
+                <p><a href="mailto:autolocmada@gmail.com">autolocmada@gmail.com</a></p>
             </div>
-            <div class="foot2">
-                <h2>Navigation</h2>
-                <ul>
-                    <li><a href="{% url 'accueil' %}">Acceuil</a></li>
-                    <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
-                    <li><a href="{% url 'contact' %}">Contacts</a></li>
-                    <li><a href="{% url 'profil' %}">Profil</a></li>
-                </ul>
-            </div>
+            <nav class="footer-column" aria-label="Navigation de pied de page">
+                <h2>Explorer</h2>
+                <a href="{% url 'catalogue' %}">La flotte</a>
+                <a href="{% url 'contact' %}">Nous contacter</a>
+                <a href="{% url 'profil' %}">Mon profil</a>
+            </nav>
         </div>
-        <div class="copy">
-            <p>&copy;Copyright Autoloc 2026</p>
-        </div>
+        <div class="footer-baseline"><span>© AutoLoc 2026</span><span>Fait pour prendre la route.</span></div>
     </footer>
 </body>
-
 </html>
